@@ -1,0 +1,152 @@
+export const promises = [
+  {
+    id: 1,
+    reference: 'Luke 1:37',
+    text: 'For with God nothing shall be impossible.'
+  },
+  {
+    id: 2,
+    reference: 'Psalm 23:1',
+    text: 'The LORD is my shepherd; I shall not want.'
+  },
+  {
+    id: 3,
+    reference: 'Exodus 14:14',
+    text: 'The LORD shall fight for you, and ye shall hold your peace.'
+  },
+  {
+    id: 4,
+    reference: 'Philippians 4:13',
+    text: 'I can do all things through Christ which strengtheneth me.'
+  },
+  {
+    id: 5,
+    reference: 'Proverbs 16:3',
+    text: 'Commit thy works unto the LORD, and thy thoughts shall be established.'
+  },
+  {
+    id: 6,
+    reference: 'Isaiah 41:10',
+    text: 'Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.'
+  },
+  {
+    id: 7,
+    reference: 'Jeremiah 29:11',
+    text: 'For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.'
+  },
+  {
+    id: 8,
+    reference: 'Psalm 46:1',
+    text: 'God is our refuge and strength, a very present help in trouble.'
+  },
+  {
+    id: 9,
+    reference: 'Psalm 121:7',
+    text: 'The LORD shall preserve thee from all evil: he shall preserve thy soul.'
+  },
+  {
+    id: 10,
+    reference: 'John 14:27',
+    text: 'Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.'
+  },
+  {
+    id: 11,
+    reference: 'Psalm 37:5',
+    text: 'Commit thy way unto the LORD; trust also in him; and he shall bring it to pass.'
+  },
+  {
+    id: 12,
+    reference: 'Philippians 4:19',
+    text: 'But my God shall supply all your need according to his riches in glory by Christ Jesus.'
+  },
+  {
+    id: 13,
+    reference: 'Isaiah 40:31',
+    text: 'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.'
+  },
+  {
+    id: 14,
+    reference: 'Psalm 32:8',
+    text: 'I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.'
+  },
+  {
+    id: 15,
+    reference: 'Psalm 34:17',
+    text: 'The righteous cry, and the LORD heareth, and delivereth them out of all their troubles.'
+  },
+  {
+    id: 16,
+    reference: 'Joshua 1:9',
+    text: 'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'
+  },
+  {
+    id: 17,
+    reference: 'Psalm 91:11',
+    text: 'For he shall give his angels charge over thee, to keep thee in all thy ways.'
+  },
+  {
+    id: 18,
+    reference: 'Isaiah 26:3',
+    text: 'Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.'
+  },
+  {
+    id: 19,
+    reference: 'Matthew 11:28',
+    text: 'Come unto me, all ye that labour and are heavy laden, and I will give you rest.'
+  },
+  {
+    id: 20,
+    reference: 'Psalm 55:22',
+    text: 'Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.'
+  },
+  {
+    id: 21,
+    reference: 'Deuteronomy 31:8',
+    text: 'And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed.'
+  },
+  {
+    id: 22,
+    reference: 'Jeremiah 33:3',
+    text: 'Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not.'
+  },
+  {
+    id: 23,
+    reference: 'Psalm 121:8',
+    text: 'The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.'
+  },
+  {
+    id: 24,
+    reference: 'James 1:5',
+    text: 'If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.'
+  },
+  {
+    id: 25,
+    reference: 'Romans 8:28',
+    text: 'And we know that all things work together for good to them that love God, to them who are the called according to his purpose.'
+  },
+  {
+    id: 26,
+    reference: 'Psalm 84:11',
+    text: 'For the LORD God is a sun and shield: the LORD will give grace and glory: no good thing will he withhold from them that walk uprightly.'
+  },
+  {
+    id: 27,
+    reference: '2 Thessalonians 3:3',
+    text: 'But the Lord is faithful, who shall stablish you, and keep you from evil.'
+  },
+  {
+    id: 28,
+    reference: 'Psalm 138:8',
+    text: 'The LORD will perfect that which concerneth me: thy mercy, O LORD, endureth for ever: forsake not the works of thine own hands.'
+  },
+  {
+    id: 29,
+    reference: 'Nahum 1:7',
+    text: 'The LORD is good, a strong hold in the day of trouble; and he knoweth them that trust in him.'
+  },
+  {
+    id: 30,
+    reference: 'Psalm 65:11',
+    text: 'Thou crownest the year with thy goodness; and thy paths drop fatness.'
+  }
+]

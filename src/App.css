@@ -1,0 +1,1014 @@
+#root {
+  min-height: 100vh;
+  padding: clamp(8px, 3vw, 28px);
+  background: radial-gradient(ellipse at top,
+      #fff9e8,
+      #f0dfb7);
+}
+
+/* Main page */
+
+.page {
+  max-width: 680px;
+  margin: auto;
+  min-height: calc(100vh - 56px);
+  border: 1px solid #bb9857;
+  outline: 1px solid #d9bf84;
+  outline-offset: -7px;
+  border-radius: 5px;
+  background: #fff9e8;
+  text-align: center;
+  padding: clamp(18px, 5vw, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Decorative heading */
+
+.ornament {
+  color: #a9673e;
+  font-size: 23px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  color: #85372b;
+  line-height: 1.25;
+}
+
+.year {
+  font-size: 22px;
+  letter-spacing: 5px;
+  color: #886231;
+  margin-top: 8px;
+}
+
+/* Language selector */
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.languages button,
+.secondary,
+.actions button,
+.history-item {
+  background: #fffaf0;
+  color: #425a35;
+  border: 1px solid #aa985d;
+  border-radius: 6px;
+  padding: 12px 16px;
+  min-height: 48px;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.languages button[aria-pressed=true] {
+  background: #49623b;
+  color: #fff;
+  border-color: #49623b;
+}
+
+/* Main content */
+
+.panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Wooden box */
+
+.box-button {
+  border: none;
+  background: none;
+  padding: 0;
+  width: min(100%, 390px);
+  display: block;
+}
+
+.wooden-box {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Main draw button */
+
+.primary {
+  background: #85372b;
+  color: #fff9e8;
+  border: 2px solid #733025;
+  border-radius: 7px;
+  min-height: 60px;
+  padding: 12px 35px;
+  font-size: clamp(20px, 5vw, 26px);
+  width: min(100%, 340px);
+  box-shadow: 0 4px 0 #d0ad72;
+}
+
+.remaining {
+  font-size: 19px;
+  color: #71572e;
+}
+
+/* Horizontal Scripture card */
+
+.scripture-card {
+  width: 100%;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 4px double #8a9655;
+  padding: 14px 16px 14px 5px;
+  text-align: center;
+  color: #353e25;
+  box-shadow: 0 4px 12px #6a4a2820;
+  overflow: hidden;
+}
+
+.flower {
+  width: 23%;
+  flex: none;
+  max-width: 125px;
+  height: auto;
+}
+
+.verse-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.verse {
+  font-size: clamp(19px, 4.3vw, 27px);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.reference {
+  font-size: 16px;
+  text-align: right;
+  margin-top: 14px;
+  color: #625b35;
+}
+
+/* Save and share buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.history-item {
+  width: min(100%, 350px);
+}
+
+.translation-note {
+  color: #79683c;
+}
+
+.secondary:hover,
+.actions button:hover,
+.history-item:hover {
+  background: #f0e8cc;
+}
+
+.primary:hover {
+  background: #713025;
+}
+
+/* Footer */
+
+footer {
+  color: #ac7841;
+  font-size: 24px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* Smaller phones */
+
+@media (max-width: 400px) {
+  .page {
+    gap: 16px;
+    padding: 20px 12px;
+  }
+
+  .scripture-card {
+    padding: 10px 8px 10px 2px;
+  }
+
+  .flower {
+    width: 20%;
+  }
+
+  .reference {
+    font-size: 14px;
+  }
+
+  .actions button {
+    padding: 10px;
+    font-size: 16px;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* Shared box interface */
+
+.group-heading {
+  width: 100%;
+  padding: 15px 10px;
+  border-top: 1px solid #d9bf84;
+  border-bottom: 1px solid #d9bf84;
+}
+
+.group-heading h2 {
+  color: #49623b;
+  font-size: clamp(23px, 5vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+.group-heading p {
+  margin-top: 6px;
+  color: #886231;
+  font-size: 15px;
+}
+
+.shared-form {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  padding: 20px;
+  background: #f8f1dc;
+  border: 1px solid #cbb478;
+  border-radius: 6px;
+}
+
+.shared-form label {
+  font-size: 18px;
+  color: #425a35;
+}
+
+.shared-form input:not([type="checkbox"]),
+.invitation-link {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  border: 1px solid #aa985d;
+  border-radius: 5px;
+  background: #fffdf4;
+  color: #493822;
+  padding: 12px;
+  font: inherit;
+  font-size: 17px;
+}
+
+.shared-form input:focus,
+.invitation-link:focus {
+  outline: 2px solid #49623b;
+  outline-offset: 2px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 22px;
+  height: 22px;
+  accent-color: #49623b;
+}
+
+.shared-form .primary {
+  align-self: center;
+  width: 100%;
+}
+
+.form-note {
+  font-size: 15px;
+  color: #79683c;
+  text-align: center;
+}
+
+.group-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.invitation-link {
+  font-size: 14px;
+  max-width: 420px;
+  text-align: center;
+}
+
+.error-message {
+  color: #963c30;
+  border: 1px solid #d4a097;
+  background: #fff0e8;
+  padding: 12px 16px;
+  border-radius: 6px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.notice-message {
+  color: #49623b;
+  padding: 10px;
+  line-height: 1.5;
+}
+
+.panel>p {
+  line-height: 1.6;
+}
+
+@media (max-width: 400px) {
+  .shared-form {
+    padding: 14px;
+  }
+
+  .group-actions .secondary {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   BETHANY PRAYER HOUSE — HERITAGE DESIGN
+   ========================================= */
+
+/* Warm ivory page background */
+
+#root {
+  background: radial-gradient(ellipse at top,
+      #fffbed,
+      #ebd9ae);
+}
+
+/* Traditional floral page frame */
+
+.page {
+  max-width: 760px;
+
+  background-color: #fff9e8;
+  background-image: url('/artwork/page-frame.webp');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+
+  border: none;
+  outline: none;
+  border-radius: 3px;
+
+  padding: 75px 46px 70px;
+
+  box-shadow:
+    0 5px 30px rgba(105, 75, 35, 0.12);
+
+  gap: 20px;
+}
+
+/* Heading */
+
+h1 {
+  color: #80392e;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.year {
+  color: #92703c;
+  font-size: 22px;
+  letter-spacing: 6px;
+}
+
+/* The artwork already includes ornaments */
+
+.ornament {
+  display: none;
+}
+
+/* Illustrated wooden promise box */
+
+.heritage-box {
+  position: relative;
+  isolation: isolate;
+
+  width: min(100%, 490px);
+
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  margin-top: 8px;
+  margin-bottom: 0;
+
+  overflow: visible;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.heritage-box-image {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  z-index: 2;
+
+  filter: drop-shadow(0 12px 12px rgba(91, 51, 21, 0.15));
+
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Animated card */
+
+.rising-card {
+  position: absolute;
+
+  width: 65%;
+  height: auto;
+
+  top: 22%;
+  left: 18%;
+
+  z-index: 3;
+
+  border-radius: 2px;
+
+  box-shadow:
+    0 4px 12px rgba(70, 42, 17, 0.22);
+
+  pointer-events: none;
+}
+
+/* Keep the box visible while drawing */
+
+.heritage-box:disabled {
+  opacity: 1;
+}
+
+/* Main button */
+
+.primary {
+  background: linear-gradient(180deg,
+      #974739,
+      #793329);
+
+  border: 1px solid #693021;
+  border-radius: 5px;
+
+  color: #fff9e8;
+
+  box-shadow:
+    0 3px 0 #c2a05e,
+    0 5px 10px rgba(101, 57, 31, 0.12);
+
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.primary:hover {
+  background: #713025;
+}
+
+/* Traditional horizontal Scripture cards */
+
+.scripture-card.botanical-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  aspect-ratio: 3 / 1;
+  min-height: 235px;
+
+  background-color: #fff4d6;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: none;
+  border-radius: 2px;
+
+  padding: 28px 8% 28px 30%;
+
+  box-shadow:
+    0 5px 18px rgba(93, 64, 30, 0.17);
+
+  overflow: visible;
+}
+
+/* Leave room for the painted foliage */
+
+.botanical-card.design-rose {
+  padding-left: 30%;
+  padding-right: 6%;
+}
+
+.botanical-card.design-grapes {
+  padding-left: 32%;
+  padding-right: 22%;
+}
+
+.botanical-card.design-hibiscus {
+  padding-left: 27%;
+  padding-right: 22%;
+}
+
+/* Scripture typography */
+
+.botanical-verse-body {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.botanical-card .verse {
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: clamp(19px, 3.2vw, 25px);
+
+  line-height: 1.5;
+  font-weight: 500;
+
+  color: #343b25;
+
+  overflow-wrap: break-word;
+}
+
+.botanical-card .reference {
+  color: #6b5634;
+
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 600;
+
+  text-align: right;
+  margin-top: 12px;
+}
+
+/* Secondary buttons */
+
+.secondary,
+.actions button,
+.history-item,
+.languages button {
+  background: rgba(255, 253, 240, 0.92);
+  border: 1px solid #a69a68;
+
+  color: #435636;
+
+  transition: background 0.2s;
+}
+
+.languages button[aria-pressed=true] {
+  background: #49623b;
+  color: white;
+}
+
+/* Remaining card count */
+
+.remaining {
+  color: #77613b;
+  font-size: 19px;
+}
+
+/* The page frame includes a bottom ornament */
+
+footer {
+  visibility: hidden;
+  height: 10px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 65px 24px 60px;
+    gap: 16px;
+  }
+
+  .heritage-box {
+    width: 100%;
+  }
+
+  .scripture-card.botanical-card {
+    min-height: 200px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .botanical-card .verse {
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  .botanical-card .reference {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  #root {
+    padding: 5px;
+  }
+
+  .page {
+    padding: 58px 16px 50px;
+  }
+
+  .scripture-card.botanical-card {
+    min-height: 190px;
+  }
+
+  .botanical-card .verse {
+    font-size: 18px;
+  }
+
+  .botanical-card.design-grapes,
+  .botanical-card.design-hibiscus {
+    padding-right: 20%;
+  }
+
+  .languages button {
+    padding: 10px 13px;
+    min-height: 46px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .rising-card {
+    display: none;
+  }
+}
+
+/* =========================================
+   RESPONSIVE SCRIPTURE FITTING
+   ========================================= */
+
+.scripture-card.botanical-card {
+  position: relative;
+  display: block;
+  aspect-ratio: auto;
+  min-height: 0;
+  flex-shrink: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-size: 100% 100%;
+}
+
+/* The clear interior of each illustration is different.
+   Keep text away from both the border and the painted plants. */
+.botanical-safe-area {
+  position: absolute;
+  inset: 13% 7% 13% 31%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.botanical-card.design-rose,
+.botanical-card.design-grapes,
+.botanical-card.design-hibiscus {
+  padding: 0;
+}
+
+.design-grapes .botanical-safe-area {
+  inset: 23% 24% 17% 35%;
+}
+
+.design-hibiscus .botanical-safe-area {
+  inset: 15% 22% 15% 28%;
+}
+
+.botanical-verse-body {
+  display: block;
+  width: 100%;
+  flex: 0 0 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.botanical-card .verse {
+  margin: 0;
+  font-size: 22px; /* The React component adjusts this after measuring. */
+  line-height: 1.35;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.botanical-card .reference {
+  margin: 9px 0 0;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .botanical-card .reference {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+}
+
+
+/* Smoothly resize the decorative frame between screens.
+   The inner content stays at its natural height, avoiding feedback loops. */
+.page {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page.frame-ready {
+  transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-content {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100vh - 56px);
+  padding: 75px 46px 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .page-content {
+    padding: 65px 24px 60px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .page-content {
+    padding: 58px 16px 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page.frame-ready {
+    transition: none;
+  }
+}
+
+/* One-box navigation and translation-ready cards */
+.welcome-box { width: min(100%, 490px); height: auto; display: block; filter: drop-shadow(0 12px 12px rgba(91,51,21,.15)); }
+.subtle-link { background: transparent; border: 0; color: #665b38; text-decoration: underline; font: inherit; font-size: 14px; padding: 10px; min-height: 40px; cursor: pointer; }
+.card-language-options { display: flex; flex-direction: column; gap: 8px; align-items: center; width: 100%; }
+.card-language-options .form-note { font-size: 14px; }
+.card-language-options button:disabled { opacity: .48; cursor: not-allowed; }
+.botanical-card .verse { font-size: var(--scripture-size, 22px); }
+.scripture-language + .scripture-language { border-top: 1px solid #b9aa76; margin-top: 12px; padding-top: 12px; }
+.scripture-language[lang="te"] .verse, .scripture-language[lang="te"] .reference { font-family: "Nirmala UI", "Noto Sans Telugu", Gautami, sans-serif; }
+.scripture-language[lang="hi"] .verse, .scripture-language[lang="hi"] .reference { font-family: "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif; }
+
+
+/* Compact, viewport-aware layout. Content can still grow when necessary. */
+#root { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; padding: 10px; }
+.page-content {
+  min-height: calc(100vh - 20px);
+  min-height: calc(100dvh - 20px);
+  padding: clamp(30px, 6vh, 58px) clamp(18px, 6vw, 46px);
+  gap: 10px;
+}
+.page-content > header { width: 100%; }
+.page-content h1 { margin: 0; font-size: clamp(27px, 5vw, 40px); line-height: 1.15; }
+.page-content .year { margin: 3px 0 0; font-size: 17px; letter-spacing: 5px; }
+.page-content .languages { gap: 6px; }
+.page-content .languages button { min-height: 44px; padding: 7px 13px; font-size: 16px; }
+.page-content .panel { gap: 10px; }
+.page-content .group-heading { padding: 5px 10px; }
+.page-content .group-heading h2 { margin: 0; font-size: clamp(19px, 4vw, 24px); line-height: 1.25; }
+.page-content .heritage-box, .page-content .welcome-box {
+  width: min(100%, 440px, max(200px, calc((100vh - 350px) * 1.333)));
+  width: min(100%, 440px, max(200px, calc((100dvh - 350px) * 1.333)));
+  margin: 0;
+  height: auto;
+}
+.page-content .primary { min-height: 48px; padding: 8px 20px; font-size: clamp(19px, 4vw, 23px); }
+.page-content .secondary, .page-content .actions button, .page-content .history-item { min-height: 44px; padding: 8px 12px; font-size: 16px; }
+.page-content .remaining { margin: 0; font-size: 17px; line-height: 1.3; }
+.box-toolbar, .box-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; width: 100%; }
+.page-content .group-actions { gap: 4px; }
+.page-content .subtle-link { min-height: 44px; padding: 5px 4px; font-size: 13px; }
+.page-content .actions { gap: 6px; }
+.page-content .card-language-options { gap: 4px; }
+.page-content .notice-message { margin: 0; padding: 4px; }
+@media (max-width: 600px) {
+  #root { padding: 5px; }
+  .page-content { min-height: calc(100vh - 10px); min-height: calc(100dvh - 10px); padding: 32px 18px; gap: 8px; }
+  .page-content .heritage-box, .page-content .welcome-box { width: min(100%, 380px, max(190px, calc((100vh - 330px) * 1.333))); width: min(100%, 380px, max(190px, calc((100dvh - 330px) * 1.333))); }
+}
+@media (max-height: 760px) and (min-width: 601px) {
+  .page-content { padding-top: 32px; padding-bottom: 32px; gap: 8px; }
+}
+/* Do not clip long verses, history, password forms or zoomed content. */
+
+
+/* Frame caps retain a fixed height while the middle stretches smoothly. */
+.page {
+  --frame-cap: 124px;
+  position: relative;
+  isolation: isolate;
+  background-image: none;
+  background-color: #fff9e8;
+}
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--frame-cap) 0;
+  border-image: url('/artwork/page-frame.webp') 23% 0 fill / var(--frame-cap) 0 stretch;
+}
+.page-content {
+  padding-top: 43px;
+  padding-bottom: 45px;
+  gap: 8px;
+}
+/* Start below the central ornament and keep the heading inside the clear centre. */
+.page-content > header { width: 68%; min-width: 0; }
+.page-content h1 { font-size: clamp(24px, 4.6vw, 38px); line-height: 1.12; overflow-wrap: anywhere; }
+.page-content .year { font-size: 16px; }
+.page-content > .languages { max-width: 84%; }
+.page-content .heritage-box, .page-content .welcome-box {
+  width: min(100%, 440px, max(170px, calc((100dvh - 340px) * 1.333)));
+}
+.welcome-actions, .form-actions, .history-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.welcome-actions > button, .form-actions > button { flex: 0 1 auto; width: auto; max-width: 100%; }
+.welcome-actions > .primary, .form-actions > .primary { width: auto; font-size: 18px; padding: 9px 16px; }
+.shared-form .form-actions { text-align: center; }
+.history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); max-width: 520px; }
+.history-grid .history-item { width: 100%; }
+.box-toolbar { gap: 6px 10px; }
+.box-toolbar .remaining { white-space: normal; }
+.box-links { gap: 4px 12px; width: 76%; }
+.page-content .subtle-link { line-height: 1.2; }
+@media (max-width: 600px) {
+  .page { --frame-cap: 102px; }
+  .page-content { padding-top: 36px; padding-bottom: 37px; }
+  .page-content > header { width: 70%; }
+  .page-content h1 { font-size: clamp(22px, 6vw, 32px); }
+  .page-content .heritage-box, .page-content .welcome-box { width: min(100%, 380px, max(165px, calc((100dvh - 330px) * 1.333))); }
+  .box-toolbar .remaining { flex-basis: 100%; }
+  .box-links { width: 86%; }
+  .welcome-actions > button, .form-actions > button { font-size: 16px; }
+}
+
+/* One-box layout: controls share a row, with space for the floral corners. */
+.page-content > header { width: 64%; }
+.page-content { padding-top: 57px; padding-bottom: 48px; }
+.page-content .box-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.box-toolbar .remaining { flex-basis: 100%; }
+.box-toolbar > button { flex: 0 1 auto; }
+.empty-message { margin: 0; color: #79683c; }
+.invite-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.invite-row .invitation-link { flex: 1 1 180px; }
+@media (max-width: 600px) {
+  .page-content { padding-top: 47px; padding-bottom: 38px; }
+  .page-content > header { width: 65%; }
+  .page-content .heritage-box { width: min(100%, 380px, max(150px, calc((100dvh - 320px) * 1.333))); }
+}
+
+/* Translation source credit is inside the saved image. */
+.scripture-credit { font: 11px/1.3 Arial, sans-serif; color: #655333; margin: 5px 0 0; overflow-wrap: anywhere; }
+.scripture-language[lang="te"] .verse, .scripture-language[lang="hi"] .verse { line-height: 1.55; }
+
+/* Launch: single-language cards preserve the original 3:1 illustration. */
+.scripture-card.botanical-card { box-sizing: border-box; min-height: 0; aspect-ratio: auto; }
+.botanical-card .scripture-credit { font-size: 10px; line-height: 1.2; margin-top: 4px; }
+/* Preserve the original 3:1 card for ordinary verses. */
+.design-grapes .botanical-safe-area { inset: 18% 22% 12% 35%; }
+.design-hibiscus .botanical-safe-area { inset: 13% 20% 13% 28%; }
+.design-rose .botanical-safe-area { inset: 12% 7% 12% 31%; }
+.botanical-card .reference {
+  font-size: clamp(12px, calc(var(--scripture-size, 22px) * .72), 15px);
+  margin-top: 6px;
+}
+.scripture-language[lang="te"] .verse,
+.scripture-language[lang="hi"] .verse { line-height: 1.42; }
+
+/* Extra-long verses use the same botanical artwork, never a miniature
+   card. The left motif is cropped at its natural aspect ratio. */
+.scripture-card.botanical-card.card-expanded {
+  display: flex;
+  align-items: center;
+  min-height: max(175px, 25vw);
+  height: auto;
+  border: 5px double #87934f;
+  background-image: none !important;
+  background-color: #fff4d6;
+  padding: 20px 6% 20px 33%;
+  isolation: isolate;
+}
+.card-expanded .botanical-safe-area {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+}
+.card-expanded::before {
+  content: '';
+  position: absolute;
+  left: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 29%;
+  aspect-ratio: 0.94;
+  background: left center / 365% auto no-repeat url('/artwork/rose.webp');
+  /* Fade away the original rectangular edges of the artwork crop. */
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.card-expanded.design-grapes::before { background-image: url('/artwork/grapes.webp'); }
+.card-expanded.design-hibiscus::before { background-image: url('/artwork/hibiscus.webp'); }
+@media (max-width: 500px) {
+  .scripture-card.botanical-card.card-expanded {
+    min-height: 180px;
+    padding: 16px 5% 16px 30%;
+  }
+  .card-expanded::before { width: 26%; }
+}
+
+/* Translation credits: outside the card, collapsed by default. */
+.translation-credits { width: min(100%, 520px); color: #655333; font: 13px/1.45 Arial, sans-serif; text-align: center; }
+.translation-credits summary { cursor: pointer; width: fit-content; margin: 0 auto; padding: 6px 8px; min-height: 30px; text-decoration: underline; text-underline-offset: 3px; }
+.translation-credits-content { padding: 8px 12px; background: #fff9e8; border: 1px solid #cbb478; border-radius: 4px; text-align: left; overflow-wrap: anywhere; }
+.translation-credits-content p { margin: 0 0 8px; }
+.translation-credits-content p:last-child { margin-bottom: 0; }
+.translation-credits-content a { color: #435636; text-decoration: underline; }

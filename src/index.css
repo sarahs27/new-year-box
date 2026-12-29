@@ -1,0 +1,45 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family:
+    Georgia,
+    'Nirmala UI',
+    'Noto Sans Telugu',
+    'Noto Sans Devanagari',
+    serif;
+
+  color: #493822;
+  background: #f8eed5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+button:focus-visible {
+  outline: 3px solid #234e39;
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
