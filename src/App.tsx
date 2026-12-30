@@ -373,6 +373,8 @@ export default function App() {
   const [myBoxes, setMyBoxes] = useState<SavedBox[]>([])
   const [newBoxName, setNewBoxName] = useState('')
   const [createdBox, setCreatedBox] = useState<SavedBox | null>(null)
+  // Admin only: cards left in each of the admin's boxes, by box ID.
+  const [boxCounts, setBoxCounts] = useState<Record<string, number>>({})
 
   const [needsPassword, setNeedsPassword] = useState(false)
   const [loading, setLoading] = useState(Boolean(boxId))
@@ -490,6 +492,29 @@ export default function App() {
   useEffect(() => {
     setRenameName(sharedBox?.name || '')
   }, [sharedBox?.name])
+
+  // Admin only: look up how many cards are left in each of their boxes.
+  // Runs on the admin home screen and whenever the My boxes list is opened.
+  useEffect(() => {
+    if (!isAdmin || myBoxes.length === 0) return
+    if (boxId && view !== 'boxes') return
+    let cancelled = false
+    void Promise.allSettled(myBoxes.map(b => getBox(b.id))).then(results => {
+      if (cancelled) return
+      const counts: Record<string, number> = {}
+      results.forEach((r, i) => {
+        if (r.status === 'fulfilled') counts[myBoxes[i].id] = r.value.remaining
+      })
+      setBoxCounts(counts)
+    })
+    return () => { cancelled = true }
+  }, [isAdmin, myBoxes, boxId, view])
+
+  // Admin only: "120 of 250 left" for a box, using live data for the open box.
+  function countLabel(id: string) {
+    const n = id === boxId && sharedBox ? sharedBox.remaining : boxCounts[id]
+    return typeof n === 'number' ? `${n} of ${BOX_CARD_COUNT} left` : ''
+  }
 
   // Load a shared box when someone opens an invitation
   useEffect(() => {
@@ -847,7 +872,10 @@ export default function App() {
               <img className="welcome-box" src="/artwork/promise-box.webp" alt="Bethany Prayer House promise box" />
               <h2>My boxes</h2>
               {myBoxes.length > 0 && <div className="history-grid">{myBoxes.map(b => (
-                <button className="history-item" key={b.id} onClick={() => openBox(b.id)}>{b.name}</button>
+                <button className="history-item box-entry" key={b.id} onClick={() => openBox(b.id)}>
+                  <span>{b.name}</span>
+                  {countLabel(b.id) && <span className="box-count">{countLabel(b.id)}</span>}
+                </button>
               ))}</div>}
               {createdBox ? <div className="share-option">
                 <h3>{createdBox.name} {t.ready}</h3>
@@ -1147,13 +1175,14 @@ export default function App() {
               ) : (
                 <div className="history-grid">{myBoxes.map(b => (
                   <button
-                    className="history-item"
+                    className="history-item box-entry"
                     key={b.id}
                     aria-current={b.id === boxId ? 'true' : undefined}
                     disabled={b.id === boxId}
                     onClick={() => openBox(b.id)}
                   >
-                    {b.name}{b.id === boxId ? ` (${t.current})` : ''}
+                    <span>{b.name}{b.id === boxId ? ` (${t.current})` : ''}</span>
+                    {countLabel(b.id) && <span className="box-count">{countLabel(b.id)}</span>}
                   </button>
                 ))}</div>
               )}
@@ -1209,6 +1238,10 @@ export default function App() {
           boxId && sharedBox && compatibleBox && (
             <>
               <div className="box-toolbar">
+                {/* Admin only: cards left in the open box */}
+                {isAdmin && (
+                  <p className="remaining" aria-live="polite">{remaining} of {BOX_CARD_COUNT} cards left</p>
+                )}
                 {view !== 'history' && (
                   <button className="secondary" disabled={drawing} onClick={() => showView('history')}>
                     <BookOpen size={20} />
@@ -1257,6 +1290,3 @@ export default function App() {
     </MotionConfig>
   )
 }
-
-
-
