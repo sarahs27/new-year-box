@@ -2,7 +2,8 @@
 // KJV (1769), eBible.org / Crosswire Bible Society. Public domain in the US.
 // Telugu IRV 2019 © 2017, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. https://ebible.org/tel2017/copyright.htm
 // Hindi IRV 2019 © 2017, 2018, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. https://ebible.org/hin2017/copyright.htm
-// Display formatting: cross-references omitted and square brackets removed, retaining their words.
+// Adapted for promise cards: cross-references and bracket markup removed; excerpts marked with ellipses.
+// IRV source verse numbering may differ from KJV. Changes are not endorsed by the original licensor.
 export const promises = [
   {
     "id": 1,
@@ -202,8 +203,8 @@ export const promises = [
         "edition": "IRV 2019"
       },
       "hi": {
-        "reference": "यिर्मयाह 15:21",
-        "text": "और उपद्रवी लोगों के पंजे से छुड़ा लूँगा।”",
+        "reference": "यिर्मयाह 15:20–21",
+        "text": "… मैं तुझे दुष्ट लोगों के हाथ से बचाऊँगा, और उपद्रवी लोगों के पंजे से छुड़ा लूँगा।",
         "edition": "IRV 2019"
       }
     }
@@ -296,17 +297,17 @@ export const promises = [
   {
     "id": 18,
     "reference": "Acts 18:10",
-    "text": "For I am with thee, and no man shall set on thee to hurt thee:",
+    "text": "For I am with thee, and no man shall set on thee to hurt thee…",
     "translations": {
       "te": {
         "reference": "అపొస్తలుల కార్యములు 18:10",
-        "text": "ఎందుకంటే నేను నీకు తోడుగా ఉన్నాను, హాని చేయడానికి నీ మీదికి ఎవడూ రాడు. ఈ పట్టణంలో నాకు చెందినవారు చాలామంది ఉన్నారు” అని పౌలుతో చెప్పాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "ఎందుకంటే నేను నీకు తోడుగా ఉన్నాను, హాని చేయడానికి నీ మీదికి ఎవడూ రాడు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "प्रेरितों के काम 18:10",
-        "text": "क्योंकि मैं तेरे साथ हूँ, और कोई तुझ पर चढ़ाई करके तेरी हानि न करेगा; क्योंकि इस नगर में मेरे बहुत से लोग हैं।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "क्योंकि मैं तेरे साथ हूँ, और कोई तुझ पर चढ़ाई करके तेरी हानि न करेगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
@@ -585,17 +586,17 @@ export const promises = [
   {
     "id": 35,
     "reference": "Isaiah 54:17",
-    "text": "No weapon that is formed against thee shall prosper;",
+    "text": "No weapon that is formed against thee shall prosper…",
     "translations": {
       "te": {
         "reference": "యెషయా 54:17",
-        "text": "నీకు విరోధంగా తయారైన ఎలాంటి ఆయుధమూ గెలవదు. నీ మీద నేరారోపణ చేసే వారందరినీ నువ్వు శిక్షిస్తావు. యెహోవా సేవకులకు ఈ హక్కు ఉంటుంది. వారిని నిర్దోషులని నిరూపించడం నా వల్ల అవుతుంది. యెహోవా ప్రకటించేది ఇదే.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "నీకు విరోధంగా తయారైన ఎలాంటి ఆయుధమూ గెలవదు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यशायाह 54:17",
-        "text": "जितने हथियार तेरी हानि के लिये बनाए जाएँ, उनमें से कोई सफल न होगा, और जितने लोग मुद्दई होकर तुझ पर नालिश करें उन सभी से तू जीत जाएगा। यहोवा के दासों का यही भाग होगा, और वे मेरे ही कारण धर्मी ठहरेंगे, यहोवा की यही वाणी है।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "जितने हथियार तेरी हानि के लिये बनाए जाएँ, उनमें से कोई सफल न होगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
@@ -619,17 +620,17 @@ export const promises = [
   {
     "id": 37,
     "reference": "Acts 18:9",
-    "text": "Be not afraid, but speak, and hold not thy peace:",
+    "text": "… Be not afraid, but speak, and hold not thy peace:",
     "translations": {
       "te": {
         "reference": "అపొస్తలుల కార్యములు 18:9",
-        "text": "ప్రభువు రాత్రివేళ దర్శనంలో, “నీవు భయపడకుండా మాట్లాడు. మౌనంగా ఉండవద్దు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నీవు భయపడకుండా మాట్లాడు. మౌనంగా ఉండవద్దు.",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "प्रेरितों के काम 18:9",
-        "text": "और प्रभु ने रात को दर्शन के द्वारा पौलुस से कहा, “मत डर, वरन् कहे जा और चुप मत रह;",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… मत डर, वरन् कहे जा और चुप मत रह;",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
@@ -673,8 +674,8 @@ export const promises = [
     "text": "God hath fulfilled the same unto us their children, in that he hath raised up Jesus again; as it is also written in the second psalm, Thou art my Son, this day have I begotten thee.",
     "translations": {
       "te": {
-        "reference": "అపొస్తలుల కార్యములు 13:33",
-        "text": "“‘నీవు నా కుమారుడివి, నేడు నేను నిన్ను కన్నాను’ అని రెండవ కీర్తనలో కూడా రాసి ఉంది.",
+        "reference": "అపొస్తలుల కార్యములు 13:32–33",
+        "text": "… దేవుడు ఈ వాగ్దానాలను వారి పిల్లలమైన మనకు ఇప్పుడు యేసును మృతుల్లో నుండి లేపడం ద్వారా నెరవేర్చాడు.” “‘నీవు నా కుమారుడివి, నేడు నేను నిన్ను కన్నాను’ అని రెండవ కీర్తనలో కూడా రాసి ఉంది.",
         "edition": "IRV 2019"
       },
       "hi": {
@@ -721,68 +722,68 @@ export const promises = [
   {
     "id": 43,
     "reference": "Matthew 7:7",
-    "text": "Ask, and it shall be given you;",
+    "text": "Ask, and it shall be given you…",
     "translations": {
       "te": {
         "reference": "మత్తయి 7:7",
-        "text": "“అడగండి, మీకు ఇవ్వబడుతుంది. వెదకండి, మీకు దొరుకుతుంది. తట్టండి, మీకు తలుపు తీయబడుతుంది.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "అడగండి, మీకు ఇవ్వబడుతుంది…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "मत्ती 7:7",
-        "text": "“माँगो, तो तुम्हें दिया जाएगा; ढूँढ़ो, तो तुम पाओगे; खटखटाओ, तो तुम्हारे लिये खोला जाएगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "माँगो, तो तुम्हें दिया जाएगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 44,
     "reference": "Psalm 55:22",
-    "text": "Cast thy burden upon the LORD, and he shall sustain thee:",
+    "text": "Cast thy burden upon the LORD, and he shall sustain thee…",
     "translations": {
       "te": {
         "reference": "కీర్తనలు 55:22",
-        "text": "నీ భారం యెహోవా మీద ఉంచు. ఆయనే నిన్ను ఆదుకుంటాడు. నీతిమంతులను ఆయన ఎన్నడూ కూలిపోనియ్యదు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "నీ భారం యెహోవా మీద ఉంచు. ఆయనే నిన్ను ఆదుకుంటాడు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "भजन संहिता 55:22",
-        "text": "अपना बोझ यहोवा पर डाल दे वह तुझे सम्भालेगा; वह धर्मी को कभी टलने न देगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "अपना बोझ यहोवा पर डाल दे वह तुझे सम्भालेगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 45,
     "reference": "John 1:50",
-    "text": "thou shalt see greater things than these.",
+    "text": "… thou shalt see greater things than these.",
     "translations": {
       "te": {
         "reference": "యోహాను 1:50",
-        "text": "అందుకు యేసు, “ఆ అంజూరు చెట్టు కింద నిన్ను చూశానని చెప్పినందుకే నువ్వు నమ్మేస్తున్నావా? దీని కంటే గొప్ప విషయాలు చూస్తావు” అన్నాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… దీని కంటే గొప్ప విషయాలు చూస్తావు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यूहन्ना 1:50",
-        "text": "यीशु ने उसको उत्तर दिया, “मैंने जो तुझ से कहा, कि मैंने तुझे अंजीर के पेड़ के तले देखा, क्या तू इसलिए विश्वास करता है? तू इससे भी बड़े-बड़े काम देखेगा।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… तू इससे भी बड़े-बड़े काम देखेगा।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 46,
     "reference": "Mark 5:34",
-    "text": "thy faith hath made thee whole;",
+    "text": "… thy faith hath made thee whole…",
     "translations": {
       "te": {
         "reference": "మార్కు 5:34",
-        "text": "ఆయన ఆమెతో, “అమ్మాయీ! నీ విశ్వాసమే నిన్ను బాగుచేసింది. రోగనివారణ కలిగి శాంతిగా తిరిగి వెళ్ళు” అన్నాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నీ విశ్వాసమే నిన్ను బాగుచేసింది…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "मरकुस 5:34",
-        "text": "उसने उससे कहा, “पुत्री, तेरे विश्वास ने तुझे चंगा किया है: कुशल से जा, और अपनी इस बीमारी से बची रह।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… तेरे विश्वास ने तुझे चंगा किया है…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
@@ -823,289 +824,289 @@ export const promises = [
   {
     "id": 49,
     "reference": "Isaiah 41:10",
-    "text": "Fear thou not; for I am with thee:",
+    "text": "Fear thou not; for I am with thee…",
     "translations": {
       "te": {
         "reference": "యెషయా 41:10",
-        "text": "నువ్వు నా దాసుడనీ, నిన్ను తోసిపుచ్చకుండా నేను నిన్నే ఎన్నుకున్నాననీ నీతో చెప్పాను. నీకు తోడుగా ఉన్నాను, భయపడవద్దు. నేను నీ దేవుణ్ణి. దిగులు పడవద్దు. నేను నిన్ను బలపరుస్తాను. నీకు సహాయం చేస్తాను. నీతి అనే నా కుడిచేతితో నిన్ను ఆదుకుంటాను.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నీకు తోడుగా ఉన్నాను, భయపడవద్దు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यशायाह 41:10",
-        "text": "मत डर, क्योंकि मैं तेरे संग हूँ, इधर-उधर मत ताक, क्योंकि मैं तेरा परमेश्वर हूँ; मैं तुझे दृढ़ करूँगा और तेरी सहायता करूँगा, अपने धर्ममय दाहिने हाथ से मैं तुझे सम्भाले रहूँगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "मत डर, क्योंकि मैं तेरे संग हूँ…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 50,
     "reference": "Psalm 37:4",
-    "text": "and he shall give thee the desires of thine heart.",
+    "text": "… and he shall give thee the desires of thine heart.",
     "translations": {
       "te": {
         "reference": "కీర్తనలు 37:4",
-        "text": "తర్వాత యెహోవాలో ఆనందించు. నీ హృదయంలోని ఆశలన్నిటినీ ఆయన తీరుస్తాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నీ హృదయంలోని ఆశలన్నిటినీ ఆయన తీరుస్తాడు.",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "भजन संहिता 37:4",
-        "text": "यहोवा को अपने सुख का मूल जान, और वह तेरे मनोरथों को पूरा करेगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… और वह तेरे मनोरथों को पूरा करेगा।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 51,
     "reference": "Deuteronomy 7:13",
-    "text": "And he will love thee, and bless thee, and multiply thee:",
+    "text": "And he will love thee, and bless thee, and multiply thee…",
     "translations": {
       "te": {
         "reference": "ద్వితీయోపదేశకాండము 7:13",
-        "text": "ఆయన మిమ్మల్ని ప్రేమించి, ఆశీర్వదించి, అభివృద్ధి పరుస్తాడు. మీ పూర్వీకులకు వాగ్దానం చేసిన దేశంలో మీ గర్భఫలాన్ని, భూఫలాన్ని, ధాన్యాన్ని, ద్రాక్షారసాన్ని, నూనెను, పశువులు, గొర్రెలు, మేకల మందలను దీవిస్తాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "ఆయన మిమ్మల్ని ప్రేమించి, ఆశీర్వదించి, అభివృద్ధి పరుస్తాడు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "व्यवस्थाविवरण 7:13",
-        "text": "और वह तुझ से प्रेम रखेगा, और तुझे आशीष देगा, और गिनती में बढ़ाएगा; और जो देश उसने तेरे पूर्वजों से शपथ खाकर तुझे देने को कहा है उसमें वह तेरी सन्तान पर, और अन्न, नये दाखमधु, और टटके तेल आदि, भूमि की उपज पर आशीष दिया करेगा, और तेरी गाय-बैल और भेड़-बकरियों की बढ़ती करेगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "और वह तुझ से प्रेम रखेगा, और तुझे आशीष देगा, और गिनती में बढ़ाएगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 52,
     "reference": "Isaiah 41:13",
-    "text": "Fear not; I will help thee.",
+    "text": "… Fear not; I will help thee.",
     "translations": {
       "te": {
         "reference": "యెషయా 41:13",
-        "text": "నీ దేవుణ్ణి అయిన యెహోవా అనే నేను, ‘భయపడవద్దు, నేను నీకు సహాయం చేస్తాను’ అని చెబుతూ నీ కుడిచేతిని పట్టుకున్నాను.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… భయపడవద్దు, నేను నీకు సహాయం చేస్తాను…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यशायाह 41:13",
-        "text": "क्योंकि मैं तेरा परमेश्वर यहोवा, तेरा दाहिना हाथ पकड़कर कहूँगा, “मत डर, मैं तेरी सहायता करूँगा।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… मत डर, मैं तेरी सहायता करूँगा।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 53,
     "reference": "Matthew 28:20",
-    "text": "I am with you alway, even unto the end of the world.",
+    "text": "… I am with you alway, even unto the end of the world…",
     "translations": {
       "te": {
         "reference": "మత్తయి 28:20",
-        "text": "నేను మీకు ఏ సంగతులను ఆజ్ఞాపించానో వాటన్నిటినీ చేయాలని వారికి బోధించండి. ఇదుగో, నేను ఎల్లప్పుడూ, ఈ లోకాంతం వరకూ మీతో ఉన్నాను” అని వారితో చెప్పాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నేను ఎల్లప్పుడూ, ఈ లోకాంతం వరకూ మీతో ఉన్నాను…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "मत्ती 28:20",
-        "text": "और उन्हें सब बातें जो मैंने तुम्हें आज्ञा दी है, मानना सिखाओ और देखो, मैं जगत के अन्त तक सदैव तुम्हारे संग हूँ।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… मैं जगत के अन्त तक सदैव तुम्हारे संग हूँ।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 54,
     "reference": "Psalm 32:8",
-    "text": "I will guide thee with mine eye.",
+    "text": "… I will guide thee with mine eye.",
     "translations": {
       "te": {
         "reference": "కీర్తనలు 32:8",
-        "text": "నీకు ఉపదేశం చేస్తాను. నువ్వు నడవాల్సిన మార్గం నీకు బోధిస్తాను. నీ మీద నా దృష్టి ఉంచి నీకు ఉపదేశం చేస్తాను.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నీ మీద నా దృష్టి ఉంచి నీకు ఉపదేశం చేస్తాను.",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "भजन संहिता 32:8",
-        "text": "मैं तुझे बुद्धि दूँगा, और जिस मार्ग में तुझे चलना होगा उसमें तेरी अगुआई करूँगा; मैं तुझ पर कृपादृष्टि रखूँगा और सम्मति दिया करूँगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… मैं तुझ पर कृपादृष्टि रखूँगा और सम्मति दिया करूँगा।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 55,
     "reference": "Proverbs 3:23",
-    "text": "Then shalt thou walk in thy way safely,",
+    "text": "Then shalt thou walk in thy way safely…",
     "translations": {
       "te": {
         "reference": "సామెతలు 3:23",
-        "text": "అప్పుడు నువ్వు నడిచే మార్గాల్లో భద్రంగా ఉంటావు. నీ నడక ఎప్పుడూ తొట్రుపడదు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "అప్పుడు నువ్వు నడిచే మార్గాల్లో భద్రంగా ఉంటావు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "नीतिवचन 3:23",
-        "text": "तब तू अपने मार्ग पर निडर चलेगा, और तेरे पाँव में ठेस न लगेगी।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "तब तू अपने मार्ग पर निडर चलेगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 56,
     "reference": "Joshua 1:5",
-    "text": "I will be with thee: I will not fail thee, nor forsake thee.",
+    "text": "… I will be with thee: I will not fail thee, nor forsake thee.",
     "translations": {
       "te": {
         "reference": "యెహోషువ 1:5",
-        "text": "నీవు జీవించే రోజులన్నిటిలో ఎవ్వరూ నీ ముందు నిలవలేరు, నేను మోషేకు తోడుగా ఉన్నట్టు నీకూ తోడుగా ఉంటాను. నిన్ను విడిచి పెట్టను, వదిలెయ్యను.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నీకూ తోడుగా ఉంటాను. నిన్ను విడిచి పెట్టను, వదిలెయ్యను.",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यहोशू 1:5",
-        "text": "तेरे जीवन भर कोई तेरे सामने ठहर न सकेगा; जैसे मैं मूसा के संग रहा वैसे ही तेरे संग भी रहूँगा; और न तो मैं तुझे धोखा दूँगा, और न तुझको छोड़ूँगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… वैसे ही तेरे संग भी रहूँगा; और न तो मैं तुझे धोखा दूँगा, और न तुझको छोड़ूँगा।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 57,
     "reference": "2 Chronicles 25:9",
-    "text": "The LORD is able to give thee much more than this.",
+    "text": "… The LORD is able to give thee much more than this.",
     "translations": {
       "te": {
         "reference": "2 దినవృత్తాంతములు 25:9",
-        "text": "అమజ్యా అతనితో “ఇశ్రాయేలువారి సైన్యానికి నేనిచ్చిన 3, 500 కిలోల వెండి సంగతి ఏం చేద్దాం” అని అడిగాడు. దానికతడు “దీనికంటే ఇంకా ఎక్కువ యెహోవా నీకు ఇవ్వగలడు” అని జవాబిచ్చాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… దీనికంటే ఇంకా ఎక్కువ యెహోవా నీకు ఇవ్వగలడు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "2 इतिहास 25:9",
-        "text": "अमस्याह ने परमेश्वर के भक्त से पूछा, “फिर जो सौ किक्कार चाँदी मैं इस्राएली दल को दे चुका हूँ, उसके विषय क्या करूँ?” परमेश्वर के भक्त ने उत्तर दिया, “यहोवा तुझे इससे भी बहुत अधिक दे सकता है।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… यहोवा तुझे इससे भी बहुत अधिक दे सकता है।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 58,
     "reference": "Judges 6:16",
-    "text": "Surely I will be with thee,",
+    "text": "… Surely I will be with thee…",
     "translations": {
       "te": {
         "reference": "న్యాయాధిపతులు 6:16",
-        "text": "అందుకు యెహోవా “అయితే ఏమిటి? నేను నీకు తోడుగా ఉంటాను గనక ఒకే మనిషిని చంపినట్టు మిద్యానీయులను నువ్వు చంపుతావు” అని చెప్పాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నేను నీకు తోడుగా ఉంటాను…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "न्यायियों 6:16",
-        "text": "यहोवा ने उससे कहा, “निश्चय मैं तेरे संग रहूँगा; सो तू मिद्यानियों को ऐसा मार लेगा जैसा एक मनुष्य को।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… निश्चय मैं तेरे संग रहूँगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 59,
     "reference": "Jeremiah 33:3",
-    "text": "Call unto me, and I will answer thee,",
+    "text": "Call unto me, and I will answer thee…",
     "translations": {
       "te": {
         "reference": "యిర్మీయా 33:3",
-        "text": "నాకు మొర పెట్టు, అప్పుడు నేను నీకు జవాబిస్తాను. నువ్వు గ్రహించలేని గొప్ప సంగతులు, నీకు అర్థం కాని మర్మాలు నీకు వివరిస్తాను.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "నాకు మొర పెట్టు, అప్పుడు నేను నీకు జవాబిస్తాను…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यिर्मयाह 33:3",
         "text": "मुझसे प्रार्थना कर और मैं तेरी सुनकर तुझे बड़ी-बड़ी और कठिन बातें बताऊँगा जिन्हें तू अभी नहीं समझता।",
-        "edition": "IRV 2019 (full verse)"
+        "edition": "IRV 2019"
       }
     }
   },
   {
     "id": 60,
     "reference": "Isaiah 58:11",
-    "text": "And the LORD shall guide thee continually,",
+    "text": "And the LORD shall guide thee continually…",
     "translations": {
       "te": {
         "reference": "యెషయా 58:11",
-        "text": "అప్పుడు యెహోవా ఎప్పటికీ నీకు దారి చూపుతూ ఉంటాడు. ఎండిపోయిన నీ ఆత్మను తృప్తిపరుస్తాడు. నీ ఎముకలను బలపరుస్తాడు. నువ్వు నీరు కట్టిన తోటలాగా ఉంటావు. ఎన్నడూ ఆగని నీటి ఊటలాగా ఉంటావు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "అప్పుడు యెహోవా ఎప్పటికీ నీకు దారి చూపుతూ ఉంటాడు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यशायाह 58:11",
-        "text": "यहोवा तुझे लगातार लिए चलेगा, और अकाल के समय तुझे तृप्त और तेरी हड्डियों को हरी भरी करेगा; और तू सींची हुई बारी और ऐसे सोते के समान होगा जिसका जल कभी नहीं सूखता।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "यहोवा तुझे लगातार लिए चलेगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 61,
     "reference": "Deuteronomy 28:13",
-    "text": "And the LORD shall make thee the head, and not the tail;",
+    "text": "And the LORD shall make thee the head, and not the tail…",
     "translations": {
       "te": {
-        "reference": "ద్వితీయోపదేశకాండము 28:13",
-        "text": "ఇవ్వాళ నేను మీకాజ్ఞాపించే మాటలన్నిటిలో ఏ విషయంలోనూ కుడివైపుకు గాని, ఎడమవైపుకు గాని తొలగిపోకుండా",
-        "edition": "IRV 2019 (full verse)"
+        "reference": "ద్వితీయోపదేశకాండము 28:14",
+        "text": "… యెహోవా మిమ్మల్ని తలగా చేస్తాడు గానీ తోకగా చెయ్యడు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "व्यवस्थाविवरण 28:13",
-        "text": "और यहोवा तुझको पूँछ नहीं, किन्तु सिर ही ठहराएगा, और तू नीचे नहीं, परन्तु ऊपर ही रहेगा; यदि परमेश्वर यहोवा की आज्ञाएँ जो मैं आज तुझको सुनाता हूँ, तू उनके मानने में मन लगाकर चौकसी करे;",
-        "edition": "IRV 2019 (full verse)"
+        "text": "और यहोवा तुझको पूँछ नहीं, किन्तु सिर ही ठहराएगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 62,
     "reference": "1 Chronicles 28:20",
-    "text": "Be strong and of good courage, and do it:",
+    "text": "… Be strong and of good courage, and do it…",
     "translations": {
       "te": {
         "reference": "1 దినవృత్తాంతములు 28:20",
-        "text": "ఇంకా దావీదు తన కొడుకు సొలొమోనుతో “నువ్వు బలం పొంది ధైర్యం తెచ్చుకుని ఈ పనికి పూనుకో. భయపడొద్దు, కంగారు పడొద్దు. నా దేవుడైన యెహోవా నీతో ఉంటాడు. యెహోవా మందిర సేవను గూర్చిన పనంతా నువ్వు ముగించే వరకూ ఆయన నిన్ను ఎంతమాత్రం విడిచిపెట్టడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నువ్వు బలం పొంది ధైర్యం తెచ్చుకుని ఈ పనికి పూనుకో…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "1 इतिहास 28:20",
-        "text": "फिर दाऊद ने अपने पुत्र सुलैमान से कहा, हियाव बाँध और दृढ़ होकर इस काम में लग जा। मत डर, और तेरा मन कच्चा न हो, क्योंकि यहोवा परमेश्वर जो मेरा परमेश्वर है, वह तेरे संग है; और जब तक यहोवा के भवन में जितना काम करना हो वह न हो चुके, तब तक वह न तो तुझे धोखा देगा और न तुझे त्यागेगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… हियाव बाँध और दृढ़ होकर इस काम में लग जा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 63,
     "reference": "Isaiah 41:11",
-    "text": "Behold, all they that were incensed against thee shall be ashamed and confounded:",
+    "text": "Behold, all they that were incensed against thee shall be ashamed and confounded…",
     "translations": {
       "te": {
         "reference": "యెషయా 41:11",
-        "text": "నీ మీద కోపపడే వారంతా సిగ్గుపడి, అవమానం పాలవుతారు. నిన్ను ఎదిరించే వారు కనబడకుండా నశించిపోతారు",
-        "edition": "IRV 2019 (full verse)"
+        "text": "నీ మీద కోపపడే వారంతా సిగ్గుపడి, అవమానం పాలవుతారు…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "यशायाह 41:11",
-        "text": "देख, जो तुझ से क्रोधित हैं, वे सब लज्जित होंगे; जो तुझ से झगड़ते हैं उनके मुँह काले होंगे और वे नाश होकर मिट जाएँगे।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "देख, जो तुझ से क्रोधित हैं, वे सब लज्जित होंगे…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 64,
     "reference": "Psalm 91:15",
-    "text": "He shall call upon me, and I will answer him:",
+    "text": "He shall call upon me, and I will answer him…",
     "translations": {
       "te": {
         "reference": "కీర్తనలు 91:15",
-        "text": "అతడు నాకు మొరపెడితే నేనతనికి జవాబిస్తాను. కష్టాల్లో నేను అతనితో ఉంటాను, అతనికి విజయమిచ్చి అతన్ని సత్కరిస్తాను.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "అతడు నాకు మొరపెడితే నేనతనికి జవాబిస్తాను…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "भजन संहिता 91:15",
-        "text": "जब वह मुझ को पुकारे, तब मैं उसकी सुनूँगा; संकट में मैं उसके संग रहूँगा, मैं उसको बचाकर उसकी महिमा बढ़ाऊँगा।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "जब वह मुझ को पुकारे, तब मैं उसकी सुनूँगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
   {
     "id": 65,
     "reference": "Hebrews 13:5",
-    "text": "I will never leave thee, nor forsake thee.",
+    "text": "… I will never leave thee, nor forsake thee.",
     "translations": {
       "te": {
         "reference": "హెబ్రీయులకు 13:5",
-        "text": "డబ్బుపై వ్యామోహం లేకపోవడం మీ జీవన విధానంగా ఉండనివ్వండి. మీకు కలిగి ఉన్న దానితో తృప్తి చెంది ఉండండి. “నిన్ను ఎన్నటికీ విడిచి పెట్టను. నిన్ను పరిత్యజించను” అని దేవుడే చెప్పాడు.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… నిన్ను ఎన్నటికీ విడిచి పెట్టను. నిన్ను పరిత్యజించను…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "इब्रानियों 13:5",
-        "text": "तुम्हारा स्वभाव लोभरहित हो, और जो तुम्हारे पास है, उसी पर संतोष किया करो; क्योंकि उसने आप ही कहा है, “मैं तुझे कभी न छोड़ूँगा, और न कभी तुझे त्यागूँगा।”",
-        "edition": "IRV 2019 (full verse)"
+        "text": "… मैं तुझे कभी न छोड़ूँगा, और न कभी तुझे त्यागूँगा।",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
@@ -1129,17 +1130,17 @@ export const promises = [
   {
     "id": 67,
     "reference": "Psalm 91:4",
-    "text": "He shall cover thee with his feathers, and under his wings shalt thou trust:",
+    "text": "He shall cover thee with his feathers, and under his wings shalt thou trust…",
     "translations": {
       "te": {
         "reference": "కీర్తనలు 91:4",
-        "text": "ఆయన తన రెక్కలతో నిన్ను కప్పుతాడు. ఆయన రెక్కల కింద నీకు ఆశ్రయం దొరుకుతుంది. ఆయన నమ్మకత్వం నిన్ను కాపాడే కవచంగా ఉంటుంది.",
-        "edition": "IRV 2019 (full verse)"
+        "text": "ఆయన తన రెక్కలతో నిన్ను కప్పుతాడు. ఆయన రెక్కల కింద నీకు ఆశ్రయం దొరుకుతుంది…",
+        "edition": "IRV 2019 (excerpt)"
       },
       "hi": {
         "reference": "भजन संहिता 91:4",
-        "text": "वह तुझे अपने पंखों की आड़ में ले लेगा, और तू उसके परों के नीचे शरण पाएगा; उसकी सच्चाई तेरे लिये ढाल और झिलम ठहरेगी।",
-        "edition": "IRV 2019 (full verse)"
+        "text": "वह तुझे अपने पंखों की आड़ में ले लेगा, और तू उसके परों के नीचे शरण पाएगा…",
+        "edition": "IRV 2019 (excerpt)"
       }
     }
   },
