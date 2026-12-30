@@ -1,12 +1,11 @@
 import { promises } from './data/promises'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, MotionConfig } from 'motion/react'
-import { Download, Share2, BookOpen, ArrowLeft } from 'lucide-react'
+import { Download, Share2, BookOpen, ArrowLeft, Boxes } from 'lucide-react'
 import './App.css'
 import {
   requiresPassword,
   drawSharedCard,
-  getInviteLink,
   getBoxIdFromUrl
 } from './lib/sharedBoxes'
 
@@ -19,69 +18,45 @@ import {
   clearDrawRequest
 } from './lib/storage'
 
-type Lang = 'en' | 'te' | 'hi'
-
-// Interface translations
-const labels = {
-  en: {
-    title: 'Bible Promises',
-    draw: 'Draw a card',
-    left: 'cards remaining',
-    history: 'My cards',
-    back: 'Back to box',
-    save: 'Save image',
-    share: 'Share card',
-    empty: 'All cards have been drawn.',
-    drawing: 'Drawing…',
-    none: 'No cards drawn yet.',
-    error: 'Could not save the image. Please try again.',
-    shared: 'Image saved. You can share it from your photos or downloads.'
-  },
-  te: {
-    title: 'వాగ్దానములు',
-    draw: 'కార్డు తీసుకోండి',
-    left: 'కార్డులు మిగిలి ఉన్నాయి',
-    history: 'నా కార్డులు',
-    back: 'పెట్టెకు తిరిగి వెళ్లండి',
-    save: 'చిత్రాన్ని సేవ్ చేయండి',
-    share: 'పంచుకోండి',
-    empty: 'అన్ని కార్డులు తీసుకున్నారు.',
-    drawing: 'తీసుకుంటున్నాము…',
-    none: 'ఇంకా కార్డులు తీసుకోలేదు.',
-    error: 'చిత్రాన్ని సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.',
-    shared: 'చిత్రం సేవ్ అయింది.'
-  },
-  hi: {
-    title: 'बाइबल की प्रतिज्ञाएँ',
-    draw: 'कार्ड निकालें',
-    left: 'कार्ड शेष हैं',
-    history: 'मेरे कार्ड',
-    back: 'डिब्बे पर लौटें',
-    save: 'चित्र सहेजें',
-    share: 'साझा करें',
-    empty: 'सभी कार्ड निकाले जा चुके हैं।',
-    drawing: 'कार्ड निकल रहा है…',
-    none: 'अभी कोई कार्ड नहीं निकाला गया है।',
-    error: 'चित्र सहेजा नहीं जा सका। फिर कोशिश करें।',
-    shared: 'चित्र सहेज लिया गया है।'
-  }
+// Interface text
+const t = {
+  title: 'Bible Promises',
+  draw: 'Draw a card',
+  history: 'My cards',
+  back: 'Back to box',
+  save: 'Save image',
+  shareBox: 'Share Box',
+  empty: 'All cards have been drawn.',
+  drawing: 'Drawing…',
+  none: 'No cards drawn yet.',
+  preparing: 'Preparing your promise…',
+  error: 'Could not save the image. Please try again.',
+  saveHint: 'Touch and hold the image below, then choose Save Image or Add to Photos if available.',
+  downloadPng: 'Download PNG',
+  close: 'Close',
+  myBoxes: 'My boxes',
+  shareTitle: 'Share a box',
+  thisBox: 'This box',
+  thisBoxNote: 'Everyone with this link draws from the same cards.',
+  newBox: 'New box for another group',
+  newBoxNote: 'A new box has its own 250 cards, separate from this one.',
+  boxNamePlaceholder: 'e.g. Youth group',
+  createBox: 'Create box',
+  creating: 'Creating…',
+  ready: 'is ready',
+  shareInvite: 'Share invite',
+  openBox: 'Open it',
+  createAnother: 'Create another box',
+  current: 'open now',
+  noBoxes: 'Boxes you open or create will appear here.'
 }
 
-// Optional verified translations can be added to each existing promise.
 // Keep IDs unchanged so existing server draws still refer to the same verses.
-type Scripture = { reference: string; text: string; edition: string }
-type PromiseEntry = {
-  id: number; reference: string; text: string
-  translations?: Partial<Record<'te' | 'hi', Scripture>>
-}
+type PromiseEntry = { id: number; reference: string; text: string }
 const verses = (promises as PromiseEntry[]).map(p => ({
   id: p.id,
-  ref: { en: p.reference },
-  text: { en: p.text },
-  scriptures: {
-    en: { reference: p.reference, text: p.text, edition: 'KJV' },
-    ...p.translations
-  } as Partial<Record<Lang, Scripture>>
+  reference: p.reference,
+  text: p.text
 }))
 // The server draws unique slot IDs, not unique Scripture references.
 // The same 70 texts are repeated in a fixed order on every device.
@@ -91,34 +66,20 @@ const deck = verses.length === 70 ? Array.from({ length: BOX_CARD_COUNT }, (_, i
   return { ...verse, id: index + 1, verseId: verse.id }
 }) : []
 type DeckCard = (typeof deck)[number]
-const languageNames = { en: 'English', te: 'తెలుగు', hi: 'हिन्दी' }
-const availableLanguages = (['en', 'te', 'hi'] as Lang[]).filter(l =>
-  verses.length > 0 && verses.every(v => Boolean(v.scriptures[l]?.text && v.scriptures[l]?.reference && v.scriptures[l]?.edition))
-)
-
-const translationCredits = {
-  te: { title: 'Telugu Indian Revised Version (2019)', years: '2017, 2019', source: 'https://ebible.org/tel2017/copyright.htm' },
-  hi: { title: 'Hindi Indian Revised Version (2019)', years: '2017, 2018, 2019', source: 'https://ebible.org/hin2017/copyright.htm' }
-}
-const scriptureLicense = 'https://creativecommons.org/licenses/by-sa/4.0/'
 
 // Render the actual 1800 × 600 artwork, not a screenshot of the page.
 // The exact same image is displayed on phones and desktops.
 const CARD_WIDTH = 1800
 const CARD_HEIGHT = 600
-const CREDIT_HEIGHT = 58
 const designs = ['rose', 'grapes', 'hibiscus'] as const
 const safeAreas = {
   rose: { left: 0.29, right: 0.055, top: 0.10, bottom: 0.10 },
   grapes: { left: 0.33, right: 0.19, top: 0.24, bottom: 0.25 },
   hibiscus: { left: 0.27, right: 0.22, top: 0.10, bottom: 0.10 }
 }
-const cardFonts = {
-  en: 'Georgia, "Times New Roman", serif',
-  te: '"Nirmala UI", "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", Gautami, sans-serif',
-  hi: '"Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", Mangal, sans-serif'
-}
-type PreparedCard = { key: string; displayUrl: string; exportUrl: string; file: File; personalFile: File }
+const LOGO_URL = '/artwork/church-logo.png'
+const CARD_FONT = 'Georgia, "Times New Roman", serif'
+type PreparedCard = { key: string; url: string; file: File }
 
 function wrapScripture(ctx: CanvasRenderingContext2D, text: string, width: number) {
   const lines: string[] = []
@@ -156,9 +117,19 @@ function drawCenteredLine(ctx: CanvasRenderingContext2D, text: string, left: num
   ctx.fillText(text, x, y)
 }
 
-async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard> {
-  const scripture = card.scriptures[language]
-  if (!scripture) throw new Error('Translation unavailable')
+// The logo is optional until the church supplies its transparent PNG.
+let logoPromise: Promise<HTMLImageElement | null> | null = null
+function loadChurchLogo() {
+  if (!logoPromise) logoPromise = new Promise<HTMLImageElement | null>(resolve => {
+    const logo = new Image()
+    logo.onload = () => resolve(logo)
+    logo.onerror = () => resolve(null)
+    logo.src = LOGO_URL
+  })
+  return logoPromise
+}
+
+async function prepareCard(card: DeckCard): Promise<PreparedCard> {
   const design = designs[(card.verseId - 1) % designs.length]
   const art = new Image()
   await new Promise<void>((resolve, reject) => {
@@ -175,6 +146,18 @@ async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard
   if (!ctx) throw new Error('Image rendering is not available.')
   ctx.drawImage(art, 0, 0, CARD_WIDTH, CARD_HEIGHT)
 
+  // Small side watermark, baked into the exported PNG as well as the preview.
+  const logo = await loadChurchLogo()
+  if (logo && logo.naturalWidth && logo.naturalHeight) {
+    const scale = Math.min(150 / logo.naturalWidth, 115 / logo.naturalHeight)
+    const w = logo.naturalWidth * scale
+    const h = logo.naturalHeight * scale
+    ctx.save()
+    ctx.globalAlpha = 0.32
+    ctx.drawImage(logo, 130 - w / 2, 515 - h / 2, w, h)
+    ctx.restore()
+  }
+
   const area = safeAreas[design]
   const left = CARD_WIDTH * area.left
   const right = CARD_WIDTH * (1 - area.right)
@@ -182,9 +165,6 @@ async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard
   const bottom = CARD_HEIGHT * (1 - area.bottom)
   const width = right - left
   const height = bottom - top
-  const family = cardFonts[language]
-  // Explicit left anchoring avoids center/right alignment differences
-  // in mobile WebKit when the selected script uses fallback fonts.
   ctx.direction = 'ltr'
   ctx.textAlign = 'left'
   ctx.textBaseline = 'alphabetic'
@@ -196,15 +176,14 @@ async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard
   let gap = 0
   let total = 0
   // Measure all lines, including the reference. Shrink only as needed.
-  // Never break a Telugu/Hindi word into individual code points.
   for (; size >= 12; size--) {
-    ctx.font = `${size}px ${family}`
-    lines = wrapScripture(ctx, scripture.text, width - 24)
+    ctx.font = `${size}px ${CARD_FONT}`
+    lines = wrapScripture(ctx, card.text, width - 24)
     const widest = Math.max(...lines.map(line => inkWidth(ctx, line)), 0)
-    lineHeight = Math.ceil(size * (language === 'en' ? 1.23 : 1.38))
+    lineHeight = Math.ceil(size * 1.23)
     refSize = Math.max(12, Math.min(40, Math.round(size * 0.70)))
-    ctx.font = `bold ${refSize}px ${family}`
-    const refWidth = inkWidth(ctx, scripture.reference)
+    ctx.font = `bold ${refSize}px ${CARD_FONT}`
+    const refWidth = inkWidth(ctx, card.reference)
     refHeight = Math.ceil(refSize * 1.5)
     gap = Math.max(8, Math.round(size * 0.22))
     total = lines.length * lineHeight + gap + refHeight
@@ -213,47 +192,22 @@ async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard
   if (size < 12) throw new Error('This Scripture is too long for the fixed card.')
   let y = top + (height - total) / 2
   ctx.fillStyle = '#343b25'
-  ctx.font = `${size}px ${family}`
-  // Draw each entire line, preserving shaping of Telugu and Hindi clusters.
-  // Compute the x-coordinate ourselves rather than asking Canvas to align it.
+  ctx.font = `${size}px ${CARD_FONT}`
   for (const line of lines) {
     drawCenteredLine(ctx, line, left, right, y, lineHeight)
     y += lineHeight
   }
-  ctx.font = `bold ${refSize}px ${family}`
+  ctx.font = `bold ${refSize}px ${CARD_FONT}`
   ctx.fillStyle = '#6b5634'
-  drawCenteredLine(ctx, scripture.reference, left, right, y + gap, refHeight)
-  const displayUrl = canvas.toDataURL('image/png')
+  drawCenteredLine(ctx, card.reference, left, right, y + gap, refHeight)
 
-  // Keep the on-screen card clean. A fixed, short attribution strip travels
-  // with each independently saved or shared IRV image, outside its border.
-  let exportCanvas = canvas
-  if (language !== 'en') {
-    const credit = translationCredits[language]
-    exportCanvas = document.createElement('canvas')
-    exportCanvas.width = CARD_WIDTH
-    exportCanvas.height = CARD_HEIGHT + CREDIT_HEIGHT
-    const ec = exportCanvas.getContext('2d')
-    if (!ec) throw new Error('Unable to add translation credits.')
-    ec.fillStyle = '#fff9e8'
-    ec.fillRect(0, 0, exportCanvas.width, exportCanvas.height)
-    ec.drawImage(canvas, 0, 0)
-    ec.font = '21px Arial, sans-serif'
-    ec.fillStyle = '#655333'
-    drawCenteredLine(ec, `${credit.title} · © ${credit.years} Bridge Connectivity Solutions · CC BY-SA 4.0`, 20, CARD_WIDTH - 20, CARD_HEIGHT + 2, 26)
-    drawCenteredLine(ec, `${credit.source} · ${scriptureLicense} · Selected Scripture; formatting adapted.`, 20, CARD_WIDTH - 20, CARD_HEIGHT + 28, 26)
-  }
-  const pngBlob = (source: HTMLCanvasElement) => new Promise<Blob>((resolve, reject) => {
-    source.toBlob(value => value ? resolve(value) : reject(new Error('Could not create PNG.')), 'image/png')
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not create PNG.')), 'image/png')
   })
-  const personalBlob = await pngBlob(canvas)
-  const blob = exportCanvas === canvas ? personalBlob : await pngBlob(exportCanvas)
   return {
-    key: `${card.id}-${language}`,
-    displayUrl,
-    exportUrl: language === 'en' ? displayUrl : exportCanvas.toDataURL('image/png'),
-    file: new File([blob], `promise-${card.id}-${language}.png`, { type: 'image/png' }),
-    personalFile: new File([personalBlob], `promise-${card.id}-${language}.png`, { type: 'image/png' })
+    key: String(card.id),
+    url: canvas.toDataURL('image/png'),
+    file: new File([blob], `promise-${card.id}.png`, { type: 'image/png' })
   }
 }
 
@@ -341,10 +295,14 @@ function WoodenBox({
 
 
 const LAST_BOX_KEY = 'bethany-last-box-2027-final-250'
+const ADMIN_BOX_KEY = 'bethany-admin-box-2027'
+const ADMIN_TOKEN_KEY = 'bethany-admin-session-2027'
+const recipientMode = new URLSearchParams(window.location.search).has('box')
 type CycleBox = SharedBox & { refill_cycle: number }
+type SavedBox = { id: string; name: string }
 
-// The existing public Supabase key is safe for these restricted RPCs.
-async function boxRpc(name: string, args: Record<string, string | number>): Promise<CycleBox> {
+// The public key can read/draw from invitations. Admin RPCs require a server token.
+async function rpc<T>(name: string, args: Record<string, string | number>): Promise<T> {
   const base = import.meta.env.VITE_SUPABASE_URL as string
   const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string
   const headers: Record<string, string> = { apikey: key, 'Content-Type': 'application/json' }
@@ -353,46 +311,46 @@ async function boxRpc(name: string, args: Record<string, string | number>): Prom
     method: 'POST', headers, body: JSON.stringify(args)
   })
   const data = await response.json()
-  if (!response.ok) throw new Error(data.message || 'Could not open the box.')
+  if (!response.ok) throw new Error(data?.message || 'Request failed. Please try again.')
+  return data as T
+}
+async function getBox(id: string, password = '') {
+  const data = await rpc<CycleBox>('get_promise_box_v2', { p_box_id: id, p_password: password })
   if (!Number.isInteger(data.refill_cycle)) throw new Error('Please run the refill SQL migration first.')
-  return data as CycleBox
+  return data
 }
-function getBox(id: string, password = '') {
-  return boxRpc('get_promise_box_v2', { p_box_id: id, p_password: password })
+function getInviteLink(id: string) {
+  const url = new URL(window.location.pathname, window.location.origin)
+  url.searchParams.set('box', id)
+  return url.toString()
 }
-// Reuse the same request if React Strict Mode runs the effect twice.
-let automaticBox: Promise<string> | null = null
-function getAutomaticBox() {
-  if (deck.length !== BOX_CARD_COUNT) return Promise.reject(new Error('The final 70-verse collection is missing.'))
-  if (!automaticBox) {
-    automaticBox = (async () => {
-      const base = import.meta.env.VITE_SUPABASE_URL as string
-      const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string
-      const headers: Record<string, string> = { apikey: key, 'Content-Type': 'application/json' }
-      if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`
-      const response = await fetch(`${base.replace(/\/$/, '')}/rest/v1/rpc/create_promise_box_v2`, {
-        method: 'POST', headers,
-        body: JSON.stringify({ p_name: 'New Year 2027', p_count: BOX_CARD_COUNT, p_password: '' })
-      })
-      const data = await response.json()
-      if (!response.ok || typeof data !== 'string') throw new Error(data?.message || 'Could not create the box.')
-      return data as string
-    })().then(id => {
-      try { localStorage.setItem(LAST_BOX_KEY, id) } catch { /* optional */ }
-      return id
-    }).catch(err => { automaticBox = null; throw err })
-  }
-  return automaticBox
-}
-
 function initialBoxId(): string | null {
-  const invited = getBoxIdFromUrl()
-  if (invited) return invited
-  try { return localStorage.getItem(LAST_BOX_KEY) } catch { return null }
+  if (recipientMode) return getBoxIdFromUrl()
+  try {
+    const adminBox = localStorage.getItem(ADMIN_BOX_KEY)
+    // Preserve the existing admin's previous active box on first upgrade.
+    return adminBox === '' ? null : adminBox || localStorage.getItem(LAST_BOX_KEY)
+  } catch { return null }
+}
+function readAdminToken() {
+  if (recipientMode) return ''
+  try { return sessionStorage.getItem(ADMIN_TOKEN_KEY) || '' } catch { return '' }
+}
+function storeAdminToken(token: string) {
+  try {
+    if (token) sessionStorage.setItem(ADMIN_TOKEN_KEY, token)
+    else sessionStorage.removeItem(ADMIN_TOKEN_KEY)
+  } catch { /* still works for this page */ }
 }
 
 export default function App() {
   const [boxId] = useState(initialBoxId)
+  const [adminToken, setAdminToken] = useState('')
+  const [adminChecking, setAdminChecking] = useState(!recipientMode)
+  const [adminPassword, setAdminPassword] = useState('')
+  const [logoAvailable, setLogoAvailable] = useState(false)
+  const isAdmin = !recipientMode && Boolean(adminToken)
+  const [renameName, setRenameName] = useState('')
 
   const [history, setHistory] = useState<number[]>(
     () => readBoxHistory(boxId)
@@ -400,17 +358,8 @@ export default function App() {
 
   const [selected, setSelected] = useState<number | null>(null)
 
-  const [lang, setLang] = useState<Lang>(() => {
-    try {
-      const l = localStorage.getItem('promise-launch-language')
-      return (l === 'te' || l === 'hi') && availableLanguages.includes(l) ? l : 'en'
-    } catch {
-      return 'en'
-    }
-  })
-
   const [drawing, setDrawing] = useState(false)
-  const [showHistory, setShowHistory] = useState(false)
+  const [view, setView] = useState<'box' | 'history' | 'share' | 'boxes'>('box')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -420,18 +369,40 @@ export default function App() {
 
 
   const [password, setPassword] = useState('')
-  const [showInviteLink, setShowInviteLink] = useState(false)
+  const [inviteLink, setInviteLink] = useState<string | null>(null)
+  const [myBoxes, setMyBoxes] = useState<SavedBox[]>([])
+  const [newBoxName, setNewBoxName] = useState('')
+  const [createdBox, setCreatedBox] = useState<SavedBox | null>(null)
 
   const [needsPassword, setNeedsPassword] = useState(false)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(boxId))
   const [error, setError] = useState('')
 
   const [preparedCard, setPreparedCard] = useState<PreparedCard | null>(null)
   const [imageError, setImageError] = useState(false)
-  const [showSavePreview, setShowSavePreview] = useState<'personal' | 'share' | null>(null)
+  const [showSavePreview, setShowSavePreview] = useState(false)
   const drawLock = useRef(false)
   const pageRef = useRef<HTMLElement>(null)
   const pageContentRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let active = true
+    void loadChurchLogo().then(logo => { if (active) setLogoAvailable(Boolean(logo)) })
+    if (recipientMode) return () => { active = false }
+    const token = readAdminToken()
+    if (!token) {
+      setAdminChecking(false)
+      return () => { active = false }
+    }
+    void rpc<SavedBox[]>('admin_list_promise_boxes', { p_token: token }).then(boxes => {
+      if (!active) return
+      setMyBoxes(boxes)
+      setAdminToken(token)
+    }).catch(() => {
+      if (active) storeAdminToken('')
+    }).finally(() => { if (active) setAdminChecking(false) })
+    return () => { active = false }
+  }, [])
 
   // Measure the natural content height independently of the floral frame.
   // This lets CSS animate the real height without stretching the text.
@@ -475,10 +446,9 @@ export default function App() {
   }, [])
 
 
-  const t = labels[lang]
   const compatibleBox = sharedBox?.card_count === BOX_CARD_COUNT
   const card = compatibleBox ? deck.find(v => v.id === selected) : undefined
-  const image = preparedCard?.key === `${selected}-${lang}` ? preparedCard : null
+  const image = preparedCard?.key === String(selected) ? preparedCard : null
 
   // Prepare the PNG before the user taps Save/Share. Native mobile sharing
   // needs a fresh user gesture and must not wait for artwork/font downloads.
@@ -486,9 +456,9 @@ export default function App() {
     let cancelled = false
     setPreparedCard(null)
     setImageError(false)
-    setShowSavePreview(null)
+    setShowSavePreview(false)
     if (card) {
-      void prepareCard(card, lang).then(result => {
+      void prepareCard(card).then(result => {
         if (!cancelled) setPreparedCard(result)
       }).catch(err => {
         console.error(err)
@@ -496,7 +466,7 @@ export default function App() {
       })
     }
     return () => { cancelled = true }
-  }, [card, lang])
+  }, [card])
 
   const remaining = sharedBox?.remaining ?? 0
 
@@ -507,44 +477,23 @@ export default function App() {
   const canDraw =
     !drawing &&
     !loading &&
+    (recipientMode || isAdmin) &&
     Boolean(boxId && sharedBox && compatibleBox) &&
     (remaining > 0 || pendingDraw)
 
-  // Remember language preference
+  // Admin navigation never writes a recipient invitation into the address bar.
   useEffect(() => {
-    try {
-      localStorage.setItem('promise-launch-language', lang)
-    } catch {
-      // Storage unavailable
-    }
-  }, [lang])
+    if (!isAdmin || !boxId || !sharedBox || !compatibleBox) return
+    try { localStorage.setItem(ADMIN_BOX_KEY, boxId) } catch { /* optional */ }
+  }, [isAdmin, boxId, sharedBox, compatibleBox])
 
-  // Remember only a successfully opened box, never its password.
   useEffect(() => {
-    if (!boxId || !sharedBox || sharedBox.card_count !== BOX_CARD_COUNT) return
-    try { localStorage.setItem(LAST_BOX_KEY, boxId) } catch { /* optional */ }
-    if (!getBoxIdFromUrl()) {
-      const url = new URL(window.location.href)
-      url.searchParams.set('box', boxId)
-      window.history.replaceState(null, '', url.toString())
-    }
-  }, [boxId, sharedBox])
-
-  // On a first visit, create a box automatically and keep its invitation URL.
-  useEffect(() => {
-    if (boxId) return
-    let cancelled = false
-    void getAutomaticBox().then(id => {
-      if (!cancelled) window.location.replace(getInviteLink(id))
-    }).catch(err => {
-      if (!cancelled) { setError(getErrorMessage(err)); setLoading(false) }
-    })
-    return () => { cancelled = true }
-  }, [boxId])
+    setRenameName(sharedBox?.name || '')
+  }, [sharedBox?.name])
 
   // Load a shared box when someone opens an invitation
   useEffect(() => {
-    if (!boxId) return
+    if (!boxId || (!recipientMode && !isAdmin)) return
 
     const id = boxId
     let cancelled = false
@@ -580,13 +529,13 @@ export default function App() {
     return () => {
       cancelled = true
     }
-  }, [boxId])
+  }, [boxId, isAdmin])
 
   // Refresh the shared card count every 10 seconds
   const isConnected = sharedBox !== null
 
   useEffect(() => {
-    if (!boxId || !isConnected || drawing) return
+    if (!boxId || !isConnected || drawing || (!recipientMode && !isAdmin)) return
 
     const id = boxId
     let cancelled = false
@@ -609,7 +558,7 @@ export default function App() {
       cancelled = true
       clearInterval(interval)
     }
-  }, [boxId, password, isConnected, drawing])
+  }, [boxId, password, isConnected, drawing, isAdmin])
 
   function getErrorMessage(err: unknown) {
     if (
@@ -621,6 +570,46 @@ export default function App() {
     }
 
     return 'Something went wrong. Please try again.'
+  }
+
+  async function loginAdmin() {
+    if (recipientMode || busy || !adminPassword) return
+    setBusy(true)
+    setError('')
+    try {
+      const token = await rpc<string>('admin_promise_login', { p_password: adminPassword })
+      const boxes = await rpc<SavedBox[]>('admin_list_promise_boxes', { p_token: token })
+      storeAdminToken(token)
+      setMyBoxes(boxes)
+      setAdminToken(token)
+      setAdminPassword('')
+    } catch (err) { setError(getErrorMessage(err)) }
+    finally { setBusy(false) }
+  }
+
+  async function logoutAdmin() {
+    if (!isAdmin || busy || drawing) return
+    setBusy(true)
+    try { await rpc<null>('admin_promise_logout', { p_token: adminToken }) }
+    catch { /* local sign-out still works */ }
+    finally {
+      storeAdminToken('')
+      window.location.reload()
+    }
+  }
+
+  async function renameBox() {
+    const name = renameName.trim()
+    if (!isAdmin || !boxId || !name || busy) return
+    setBusy(true)
+    setError('')
+    try {
+      await rpc<null>('admin_rename_promise_box', { p_token: adminToken, p_box_id: boxId, p_name: name })
+      setSharedBox(await getBox(boxId, password))
+      setMyBoxes(await rpc<SavedBox[]>('admin_list_promise_boxes', { p_token: adminToken }))
+      setNotice('Box name updated.')
+    } catch (err) { setError(getErrorMessage(err)) }
+    finally { setBusy(false) }
   }
 
   // Open a box after entering its password
@@ -642,20 +631,20 @@ export default function App() {
     }
   }
 
-  // Share a group invitation
-  async function inviteFriends() {
-    if (!boxId || !sharedBox) return
-
+  // Share an invitation to any box by its ID and name
+  async function shareInvite(id: string, name: string) {
+    if (!isAdmin) return
     setError('')
     setNotice('')
+    setInviteLink(null)
 
-    const url = getInviteLink(boxId)
+    const url = getInviteLink(id)
 
     try {
       if (navigator.share) {
         await navigator.share({
-          title: sharedBox.name,
-          text: 'Join our New Year Bible Promises box!',
+          title: name,
+          text: `Join "${name}" and draw a Bible promise for 2027!`,
           url
         })
       } else {
@@ -663,16 +652,48 @@ export default function App() {
         setNotice('Invitation link copied!')
       }
     } catch (err) {
-      if (
-        err instanceof DOMException &&
-        err.name === 'AbortError'
-      ) {
-        return
-      }
-
-      setShowInviteLink(true)
+      if (err instanceof DOMException && err.name === 'AbortError') return
+      setInviteLink(url)
       setError('Please copy the invitation link below.')
     }
+  }
+
+  // Create a separate named box for another group
+  async function createNewBox() {
+    const name = newBoxName.trim()
+    if (!isAdmin || !name || busy) return
+    setBusy(true)
+    setError('')
+    try {
+      if (deck.length !== BOX_CARD_COUNT) throw new Error('The final 70-verse collection is missing.')
+      const id = await rpc<string>('admin_create_promise_box', { p_token: adminToken, p_name: name })
+      setMyBoxes(previous => [{ id, name }, ...previous.filter(b => b.id !== id)])
+      setCreatedBox({ id, name })
+      setNewBoxName('')
+    } catch (err) {
+      setError(getErrorMessage(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function openBox(id: string) {
+    if (!isAdmin) return
+    try { localStorage.setItem(ADMIN_BOX_KEY, id) } catch {
+      setError('Please enable browser storage to switch boxes.')
+      return
+    }
+    window.location.assign(window.location.pathname)
+  }
+
+  function showView(next: 'box' | 'history' | 'share' | 'boxes') {
+    if (!isAdmin && (next === 'share' || next === 'boxes')) return
+    setSelected(null)
+    setNotice('')
+    setError('')
+    setInviteLink(null)
+    if (next !== 'share') setCreatedBox(null)
+    setView(next)
   }
 
   // All draws use the same server-backed box
@@ -684,7 +705,7 @@ export default function App() {
     setDrawing(true)
     setNotice('')
     setError('')
-    setShowHistory(false)
+    setView('box')
 
     try {
       const requestId = getDrawRequest(boxId)
@@ -746,38 +767,37 @@ export default function App() {
 
   // Desktop downloads normally. Mobile opens the native share sheet first,
   // so Photos / Save Image is available where the operating system offers it.
-  function downloadCard(share = false) {
+  function downloadCard() {
     if (!image) return
     const a = document.createElement('a')
-    a.href = share ? image.exportUrl : image.displayUrl
+    a.href = image.url
     a.download = image.file.name
     document.body.appendChild(a)
     a.click()
     a.remove()
   }
 
-  async function exportCard(share: boolean) {
+  async function exportCard() {
     if (!image || busy) return
     setBusy(true)
     setNotice('')
     try {
-      if (share || isMobileDevice()) {
-        const data = { files: [share ? image.file : image.personalFile] }
+      if (isMobileDevice()) {
+        const data = { files: [image.file] }
         if (navigator.share && navigator.canShare?.(data)) {
           // Call directly inside the click event, before any await work.
           await navigator.share(data)
           return
         }
         if (isMobileDevice()) {
-          setShowSavePreview(share ? 'share' : 'personal')
+          setShowSavePreview(true)
           return
         }
       }
-      downloadCard(share)
-      if (share) setNotice(t.shared)
+      downloadCard()
     } catch (err) {
       if (!(err instanceof DOMException && err.name === 'AbortError')) {
-        if (isMobileDevice()) setShowSavePreview(share ? 'share' : 'personal')
+        if (isMobileDevice()) setShowSavePreview(true)
         else setNotice(t.error)
       }
     } finally {
@@ -787,10 +807,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main ref={pageRef} lang={lang} className="page">
+      <main ref={pageRef} lang="en" className="page">
         <div ref={pageContentRef} className="page-content">
 
         <header>
+          {logoAvailable && <img className="church-logo" src={LOGO_URL} alt="Bethany Prayer House logo" />}
           <div className="ornament" aria-hidden="true">
             ❋ ─── ❋ ─── ❋
           </div>
@@ -798,31 +819,51 @@ export default function App() {
           <h1>{t.title}</h1>
 
           <p className="year">2027</p>
+          {(recipientMode || isAdmin) && sharedBox && compatibleBox && (
+            <p className="box-name">{sharedBox.name}</p>
+          )}
         </header>
-
-        {/* Language selection */}
-        <nav className="languages" aria-label="Language">
-          {(['en', 'te', 'hi'] as Lang[]).map(l => (
-            <button
-              key={l}
-              lang={l}
-              aria-pressed={lang === l}
-              disabled={busy || !availableLanguages.includes(l)}
-              onClick={() => {
-                setLang(l)
-
-              }}
-            >
-              {languageNames[l]}
-            </button>
-          ))}
-        </nav>
 
 
         <AnimatePresence mode="wait">
 
           {/* Loading screen */}
-          {loading ? (
+          {adminChecking ? (
+            <motion.section key="admin-checking" className="panel"><p>Checking admin access…</p></motion.section>
+          ) : !recipientMode && !isAdmin ? (
+            <motion.section key="admin-login" className="panel">
+              <img className="welcome-box" src="/artwork/promise-box.webp" alt="Bethany Prayer House promise box" />
+              <h2>Admin access</h2>
+              <form className="shared-form" onSubmit={e => { e.preventDefault(); void loginAdmin() }}>
+                <label htmlFor="admin-password">Admin password</label>
+                <input id="admin-password" type="password" autoComplete="current-password" value={adminPassword}
+                  onChange={e => setAdminPassword(e.target.value)} required />
+                <button className="primary" disabled={busy || !adminPassword} type="submit">{busy ? 'Signing in…' : 'Sign in'}</button>
+              </form>
+              <p className="form-note">Received a promise box? Open the invitation link you were sent.</p>
+            </motion.section>
+          ) : isAdmin && !boxId ? (
+            <motion.section key="admin-home" className="panel">
+              <img className="welcome-box" src="/artwork/promise-box.webp" alt="Bethany Prayer House promise box" />
+              <h2>My boxes</h2>
+              {myBoxes.length > 0 && <div className="history-grid">{myBoxes.map(b => (
+                <button className="history-item" key={b.id} onClick={() => openBox(b.id)}>{b.name}</button>
+              ))}</div>}
+              {createdBox ? <div className="share-option">
+                <h3>{createdBox.name} {t.ready}</h3>
+                <div className="form-actions">
+                  <button className="primary" onClick={() => void shareInvite(createdBox.id, createdBox.name)}>{t.shareInvite}</button>
+                  <button className="secondary" onClick={() => openBox(createdBox.id)}>{t.openBox}</button>
+                </div>
+                <button className="subtle-link" onClick={() => setCreatedBox(null)}>{t.createAnother}</button>
+              </div> : <form className="shared-form" onSubmit={e => { e.preventDefault(); void createNewBox() }}>
+                <label htmlFor="first-box-name">Create a named box</label>
+                <input id="first-box-name" value={newBoxName} onChange={e => setNewBoxName(e.target.value)}
+                  placeholder={t.boxNamePlaceholder} maxLength={60} required />
+                <button className="primary" type="submit" disabled={busy || !newBoxName.trim()}>{busy ? t.creating : t.createBox}</button>
+              </form>}
+            </motion.section>
+          ) : loading ? (
             <motion.section
               key="loading"
               className="panel"
@@ -886,6 +927,10 @@ export default function App() {
               className="panel"
             >
               <h2>Unable to open box</h2>
+              {isAdmin && <button className="secondary" onClick={() => {
+                try { localStorage.setItem(ADMIN_BOX_KEY, '') } catch { /* optional */ }
+                window.location.assign(window.location.pathname)
+              }}>Return to My boxes</button>}
 
               <div className="form-actions">
               <button
@@ -901,18 +946,11 @@ export default function App() {
           ) : !compatibleBox ? (
             <motion.section key="old-collection" className="panel">
               <h2>New Year 2027 promises are ready</h2>
-              <p>This link is for the earlier test collection. Start the final 250-card box to use the new promises.</p>
-              <button className="primary" disabled={busy} onClick={() => {
-                if (busy) return
-                setBusy(true)
-                setError('')
-                void getAutomaticBox().then(id => {
-                  window.location.replace(getInviteLink(id))
-                }).catch(err => {
-                  setError(getErrorMessage(err))
-                  setBusy(false)
-                })
-              }}>{busy ? 'Opening final box…' : 'Open final promise box'}</button>
+              <p>This link is for the earlier test collection. {isAdmin ? 'Open a compatible box or create a new one.' : 'Please ask the organizer for a current invitation.'}</p>
+              {isAdmin && <button className="secondary" onClick={() => {
+                try { localStorage.setItem(ADMIN_BOX_KEY, '') } catch { /* optional */ }
+                window.location.assign(window.location.pathname)
+              }}>Return to My boxes</button>}
             </motion.section>
             /* Drawn Scripture card */
           ) : card ? (
@@ -940,12 +978,12 @@ export default function App() {
             >
 
               {image ? (
-                <img className="fixed-promise-card" src={image.displayUrl}
-                  alt={`${card.scriptures[lang]?.text} — ${card.scriptures[lang]?.reference}`}
+                <img className="fixed-promise-card" src={image.url}
+                  alt={`${card.text} — ${card.reference}`}
                   width={CARD_WIDTH} height={CARD_HEIGHT} />
               ) : (
                 <div className="card-render-placeholder" role="status">
-                  {imageError ? t.error : ({en:'Preparing your promise…',te:'మీ వాగ్దానము సిద్ధమవుతోంది…',hi:'आपकी प्रतिज्ञा तैयार हो रही है…'})[lang]}
+                  {imageError ? t.error : t.preparing}
                 </div>
               )}
 
@@ -953,27 +991,16 @@ export default function App() {
               <div className="actions">
                 <button
                   disabled={busy || !image}
-                  onClick={() => void exportCard(false)}
+                  onClick={() => void exportCard()}
                 >
                   <Download size={20} />
                   {t.save}
                 </button>
 
-                <button
-                  disabled={busy || !image}
-                  onClick={() => void exportCard(true)}
-                >
-                  <Share2 size={20} />
-                  {t.share}
-                </button>
 
               <button
                 className="secondary"
-                onClick={() => {
-                  setSelected(null)
-                  setShowHistory(false)
-                  setNotice('')
-                }}
+                onClick={() => showView('box')}
               >
                 <ArrowLeft size={20} />
                 {t.back}
@@ -981,18 +1008,18 @@ export default function App() {
               </div>
               {showSavePreview && image && (
                 <section className="mobile-save-preview" aria-label="Save image preview">
-                  <p>{({en:'Touch and hold the image below, then choose Save Image or Add to Photos if available.',te:'కింది చిత్రాన్ని నొక్కి పట్టుకుని, సేవ్ చేసే ఎంపికను ఎంచుకోండి.',hi:'नीचे दिए चित्र को दबाकर रखें और चित्र सहेजने का विकल्प चुनें।'})[lang]}</p>
-                  <img src={showSavePreview === 'share' ? image.exportUrl : image.displayUrl} alt={`${card.scriptures[lang]?.reference} — ${t.save}`} />
+                  <p>{t.saveHint}</p>
+                  <img src={image.url} alt={`${card.reference} — ${t.save}`} />
                   <div className="actions">
-                    <button onClick={() => downloadCard(showSavePreview === 'share')}>{({en:'Download PNG',te:'PNG డౌన్‌లోడ్',hi:'PNG डाउनलोड'})[lang]}</button>
-                    <button onClick={() => setShowSavePreview(null)}>{({en:'Close',te:'మూసివేయండి',hi:'बंद करें'})[lang]}</button>
+                    <button onClick={() => downloadCard()}>{t.downloadPng}</button>
+                    <button onClick={() => setShowSavePreview(false)}>{t.close}</button>
                   </div>
                 </section>
               )}
             </motion.section>
 
             /* Saved cards */
-          ) : showHistory ? (
+          ) : view === 'history' ? (
             <motion.section
               key="history"
               initial={{ opacity: 0 }}
@@ -1012,18 +1039,134 @@ export default function App() {
                     key={id}
                     onClick={() => setSelected(id)}
                   >
-                    {deck.find(v => v.id === id)?.scriptures[lang]?.reference}
+                    {deck.find(v => v.id === id)?.reference}
                   </button>
                 ))}</div>
               )}
 
               <button
                 className="secondary"
-                onClick={() => setShowHistory(false)}
+                onClick={() => showView('box')}
               >
                 <ArrowLeft size={20} />
                 {t.back}
               </button>
+            </motion.section>
+
+            /* Share this box or a new named box */
+          ) : isAdmin && view === 'share' && boxId ? (
+            <motion.section
+              key="share"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="panel"
+            >
+              <h2>{t.shareTitle}</h2>
+
+              <div className="share-option">
+                <h3>{t.thisBox}</h3>
+                <form className="shared-form" onSubmit={e => { e.preventDefault(); void renameBox() }}>
+                  <label htmlFor="rename-box">Box name</label>
+                  <input id="rename-box" value={renameName} onChange={e => setRenameName(e.target.value)} maxLength={60} required />
+                  <button className="secondary" type="submit" disabled={busy || !renameName.trim() || renameName.trim() === sharedBox.name}>Save name</button>
+                </form>
+                <p className="form-note">{t.thisBoxNote}</p>
+                <button className="secondary" disabled={busy || renameName.trim() !== sharedBox.name} onClick={() => void shareInvite(boxId, sharedBox.name)}>
+                  <Share2 size={20} />
+                  {t.shareInvite}
+                </button>
+              </div>
+
+              <div className="share-option">
+                {createdBox ? (
+                  <>
+                    <h3>{createdBox.name} {t.ready}</h3>
+                    <p className="form-note">{t.newBoxNote}</p>
+                    <div className="form-actions">
+                      <button className="primary" onClick={() => void shareInvite(createdBox.id, createdBox.name)}>
+                        <Share2 size={20} />
+                        {t.shareInvite}
+                      </button>
+                      <button className="secondary" onClick={() => openBox(createdBox.id)}>
+                        {t.openBox}
+                      </button>
+                    </div>
+                    <button className="subtle-link" onClick={() => setCreatedBox(null)}>
+                      {t.createAnother}
+                    </button>
+                  </>
+                ) : (
+                  <form
+                    className="shared-form"
+                    onSubmit={e => {
+                      e.preventDefault()
+                      void createNewBox()
+                    }}
+                  >
+                    <label htmlFor="new-box-name">{t.newBox}</label>
+                    <input
+                      id="new-box-name"
+                      value={newBoxName}
+                      onChange={e => setNewBoxName(e.target.value)}
+                      placeholder={t.boxNamePlaceholder}
+                      maxLength={60}
+                      required
+                    />
+                    <p className="form-note">{t.newBoxNote}</p>
+                    <div className="form-actions">
+                      <button className="primary" type="submit" disabled={busy || !newBoxName.trim()}>
+                        {busy ? t.creating : t.createBox}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+
+              <button className="secondary" onClick={() => showView('box')}>
+                <ArrowLeft size={20} />
+                {t.back}
+              </button>
+            </motion.section>
+
+            /* Every box this person has opened or created */
+          ) : isAdmin && view === 'boxes' ? (
+            <motion.section
+              key="boxes"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="panel"
+            >
+              <h2>{t.myBoxes}</h2>
+
+              {myBoxes.length === 0 ? (
+                <p>{t.noBoxes}</p>
+              ) : (
+                <div className="history-grid">{myBoxes.map(b => (
+                  <button
+                    className="history-item"
+                    key={b.id}
+                    aria-current={b.id === boxId ? 'true' : undefined}
+                    disabled={b.id === boxId}
+                    onClick={() => openBox(b.id)}
+                  >
+                    {b.name}{b.id === boxId ? ` (${t.current})` : ''}
+                  </button>
+                ))}</div>
+              )}
+
+              <div className="form-actions">
+                <button className="secondary" onClick={() => showView('share')}>
+                  {t.createBox}
+                </button>
+                <button className="secondary" onClick={() => showView('box')}>
+                  <ArrowLeft size={20} />
+                  {t.back}
+                </button>
+              </div>
             </motion.section>
 
             /* Main promise box */
@@ -1060,47 +1203,43 @@ export default function App() {
 
         </AnimatePresence>
 
-        {/* Main navigation and remaining count */}
+        {/* Main navigation */}
         {!loading &&
           !needsPassword &&
           boxId && sharedBox && compatibleBox && (
             <>
-              <motion.div layout="position" className="box-toolbar">
-              <p className="remaining" aria-live="polite">{remaining} {t.left}</p>
-              {!showHistory && (
-                <motion.button layout="position" transition={{ layout: { duration: 0.55, ease: 'easeInOut' } }}
-                  className="secondary"
-                  disabled={drawing}
-                  onClick={() => {
-                    setSelected(null)
-                    setShowHistory(true)
-                    setNotice('')
-                  }}
-                >
-                  <BookOpen size={20} />
-                  {t.history}
-                </motion.button>
-              )}
-
-              <button
-                    className="secondary"
-                    disabled={drawing}
-                    onClick={() => void inviteFriends()}
-                  >
-                    <Share2 size={20} />
-                    {({en:"Share Box",te:"పెట్టెను పంచుకోండి",hi:"डिब्बा साझा करें"})[lang]}
+              <div className="box-toolbar">
+                {view !== 'history' && (
+                  <button className="secondary" disabled={drawing} onClick={() => showView('history')}>
+                    <BookOpen size={20} />
+                    {t.history}
                   </button>
-              </motion.div>
+                )}
+                {isAdmin && view !== 'share' && (
+                  <button className="secondary" disabled={drawing} onClick={() => showView('share')}>
+                    <Share2 size={20} />
+                    {t.shareBox}
+                  </button>
+                )}
+                {isAdmin && view !== 'boxes' && (
+                  <button className="secondary" disabled={drawing} onClick={() => showView('boxes')}>
+                    <Boxes size={20} />
+                    {t.myBoxes}
+                  </button>
+                )}
+              </div>
 
-              {showInviteLink && (
-                <div className="invite-row">
-                  <input className="invitation-link" aria-label="Invitation link" readOnly
-                    value={getInviteLink(boxId)} onFocus={e => e.target.select()} />
-                  <button className="secondary" onClick={() => setShowInviteLink(false)}>Close</button>
-                </div>
-              )}
             </>
           )}
+
+        {isAdmin && inviteLink && (
+          <div className="invite-row">
+            <input className="invitation-link" aria-label="Invitation link" readOnly
+              value={inviteLink} onFocus={e => e.target.select()} />
+            <button className="secondary" onClick={() => setInviteLink(null)}>{t.close}</button>
+          </div>
+        )}
+        {isAdmin && <button className="subtle-link admin-sign-out" disabled={busy || drawing} onClick={() => void logoutAdmin()}>Admin sign out</button>}
 
         {error && (
           <p className="error-message" role="alert">
@@ -1113,31 +1252,11 @@ export default function App() {
             {notice}
           </p>
         )}
-
-
-
-        {/* Collapsed credits below the box toolbar, outside all Scripture cards. */}
-        <details className="translation-credits">
-          <summary>{({en: 'Bible translation credits', te: 'బైబిల్ అనువాద వివరాలు', hi: 'बाइबल अनुवाद का श्रेय'})[lang]}</summary>
-          <div className="translation-credits-content" lang="en">
-            <p>English: King James Version (KJV).</p>
-            {(['te', 'hi'] as const).map(l => (
-              <p key={l}>{translationCredits[l].title} · © {translationCredits[l].years} Bridge Connectivity Solutions.{' '}
-                <a href={translationCredits[l].source} target="_blank" rel="noreferrer">Source and copyright notice</a>.{' '}
-                Licensed under <a href={scriptureLicense} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.
-              </p>
-            ))}
-            <p>Save image is for personal use. When sending a card to others, use Share card to include its translation attribution.</p>
-            <p>Selected Scripture passages, formatted for promise cards. Some passages are excerpts. No endorsement by the translation publisher is implied. IRV Scripture and adaptations are available under the same license, without warranties.</p>
-          </div>
-        </details>
         </div>
       </main>
     </MotionConfig>
   )
 }
-
-
 
 
 
