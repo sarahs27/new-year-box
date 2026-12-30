@@ -106,19 +106,19 @@ const scriptureLicense = 'https://creativecommons.org/licenses/by-sa/4.0/'
 // The exact same image is displayed on phones and desktops.
 const CARD_WIDTH = 1800
 const CARD_HEIGHT = 600
-const CREDIT_HEIGHT = 104
+const CREDIT_HEIGHT = 58
 const designs = ['rose', 'grapes', 'hibiscus'] as const
 const safeAreas = {
-  rose: { left: 0.32, right: 0.08, top: 0.13, bottom: 0.13 },
-  grapes: { left: 0.36, right: 0.21, top: 0.18, bottom: 0.14 },
-  hibiscus: { left: 0.29, right: 0.21, top: 0.14, bottom: 0.14 }
+  rose: { left: 0.29, right: 0.055, top: 0.10, bottom: 0.10 },
+  grapes: { left: 0.33, right: 0.19, top: 0.24, bottom: 0.25 },
+  hibiscus: { left: 0.27, right: 0.22, top: 0.10, bottom: 0.10 }
 }
 const cardFonts = {
   en: 'Georgia, "Times New Roman", serif',
   te: '"Nirmala UI", "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", Gautami, sans-serif',
   hi: '"Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", Mangal, sans-serif'
 }
-type PreparedCard = { key: string; displayUrl: string; exportUrl: string; file: File }
+type PreparedCard = { key: string; displayUrl: string; exportUrl: string; file: File; personalFile: File }
 
 function wrapScripture(ctx: CanvasRenderingContext2D, text: string, width: number) {
   const lines: string[] = []
@@ -132,6 +132,28 @@ function wrapScripture(ctx: CanvasRenderingContext2D, text: string, width: numbe
   }
   if (line) lines.push(line)
   return lines
+}
+
+// Use the measured visible glyph bounds, not only the advance width.
+function inkBounds(ctx: CanvasRenderingContext2D, text: string) {
+  const m = ctx.measureText(text)
+  const left = Number.isFinite(m.actualBoundingBoxLeft) ? -m.actualBoundingBoxLeft : 0
+  const right = Number.isFinite(m.actualBoundingBoxRight) ? m.actualBoundingBoxRight : m.width
+  return { left: Math.min(0, left), right: Math.max(m.width, right), m }
+}
+function inkWidth(ctx: CanvasRenderingContext2D, text: string) {
+  const b = inkBounds(ctx, text)
+  return b.right - b.left
+}
+function drawCenteredLine(ctx: CanvasRenderingContext2D, text: string, left: number, right: number, top: number, height: number) {
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'alphabetic'
+  const b = inkBounds(ctx, text)
+  const x = (left + right - b.left - b.right) / 2
+  const ascent = b.m.actualBoundingBoxAscent || height * .68
+  const descent = b.m.actualBoundingBoxDescent || height * .12
+  const y = top + (height - ascent - descent) / 2 + ascent
+  ctx.fillText(text, x, y)
 }
 
 async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard> {
@@ -161,7 +183,12 @@ async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard
   const width = right - left
   const height = bottom - top
   const family = cardFonts[language]
-  let size = 65
+  // Explicit left anchoring avoids center/right alignment differences
+  // in mobile WebKit when the selected script uses fallback fonts.
+  ctx.direction = 'ltr'
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'alphabetic'
+  let size = 72
   let lines: string[] = []
   let refSize = 40
   let lineHeight = 0
@@ -172,31 +199,30 @@ async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard
   // Never break a Telugu/Hindi word into individual code points.
   for (; size >= 12; size--) {
     ctx.font = `${size}px ${family}`
-    lines = wrapScripture(ctx, scripture.text, width)
-    const widest = Math.max(...lines.map(line => ctx.measureText(line).width), 0)
-    lineHeight = Math.ceil(size * (language === 'en' ? 1.27 : 1.48))
+    lines = wrapScripture(ctx, scripture.text, width - 24)
+    const widest = Math.max(...lines.map(line => inkWidth(ctx, line)), 0)
+    lineHeight = Math.ceil(size * (language === 'en' ? 1.23 : 1.38))
     refSize = Math.max(12, Math.min(40, Math.round(size * 0.70)))
     ctx.font = `bold ${refSize}px ${family}`
-    const refWidth = ctx.measureText(scripture.reference).width
+    const refWidth = inkWidth(ctx, scripture.reference)
     refHeight = Math.ceil(refSize * 1.5)
-    gap = Math.max(9, Math.round(size * 0.27))
+    gap = Math.max(8, Math.round(size * 0.22))
     total = lines.length * lineHeight + gap + refHeight
-    if (widest <= width && refWidth <= width && total <= height) break
+    if (widest <= width - 20 && refWidth <= width - 20 && total <= height - 12) break
   }
   if (size < 12) throw new Error('This Scripture is too long for the fixed card.')
   let y = top + (height - total) / 2
   ctx.fillStyle = '#343b25'
-  ctx.textBaseline = 'middle'
-  ctx.textAlign = 'center'
   ctx.font = `${size}px ${family}`
+  // Draw each entire line, preserving shaping of Telugu and Hindi clusters.
+  // Compute the x-coordinate ourselves rather than asking Canvas to align it.
   for (const line of lines) {
-    ctx.fillText(line, (left + right) / 2, y + lineHeight / 2)
+    drawCenteredLine(ctx, line, left, right, y, lineHeight)
     y += lineHeight
   }
   ctx.font = `bold ${refSize}px ${family}`
   ctx.fillStyle = '#6b5634'
-  ctx.textAlign = 'right'
-  ctx.fillText(scripture.reference, right, y + gap + refHeight / 2)
+  drawCenteredLine(ctx, scripture.reference, left, right, y + gap, refHeight)
   const displayUrl = canvas.toDataURL('image/png')
 
   // Keep the on-screen card clean. A fixed, short attribution strip travels
@@ -212,22 +238,22 @@ async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard
     ec.fillStyle = '#fff9e8'
     ec.fillRect(0, 0, exportCanvas.width, exportCanvas.height)
     ec.drawImage(canvas, 0, 0)
-    ec.font = '24px Arial, sans-serif'
+    ec.font = '21px Arial, sans-serif'
     ec.fillStyle = '#655333'
-    ec.textAlign = 'center'
-    ec.textBaseline = 'middle'
-    ec.fillText(`${credit.title} · © ${credit.years} Bridge Connectivity Solutions`, CARD_WIDTH / 2, CARD_HEIGHT + 20, CARD_WIDTH - 50)
-    ec.fillText(`CC BY-SA 4.0 · ${scriptureLicense}`, CARD_WIDTH / 2, CARD_HEIGHT + 51, CARD_WIDTH - 50)
-    ec.fillText(`${credit.source} · Selected Scripture; formatting adapted.`, CARD_WIDTH / 2, CARD_HEIGHT + 82, CARD_WIDTH - 50)
+    drawCenteredLine(ec, `${credit.title} · © ${credit.years} Bridge Connectivity Solutions · CC BY-SA 4.0`, 20, CARD_WIDTH - 20, CARD_HEIGHT + 2, 26)
+    drawCenteredLine(ec, `${credit.source} · ${scriptureLicense} · Selected Scripture; formatting adapted.`, 20, CARD_WIDTH - 20, CARD_HEIGHT + 28, 26)
   }
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    exportCanvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not create PNG.')), 'image/png')
+  const pngBlob = (source: HTMLCanvasElement) => new Promise<Blob>((resolve, reject) => {
+    source.toBlob(value => value ? resolve(value) : reject(new Error('Could not create PNG.')), 'image/png')
   })
+  const personalBlob = await pngBlob(canvas)
+  const blob = exportCanvas === canvas ? personalBlob : await pngBlob(exportCanvas)
   return {
     key: `${card.id}-${language}`,
     displayUrl,
     exportUrl: language === 'en' ? displayUrl : exportCanvas.toDataURL('image/png'),
-    file: new File([blob], `promise-${card.id}-${language}.png`, { type: 'image/png' })
+    file: new File([blob], `promise-${card.id}-${language}.png`, { type: 'image/png' }),
+    personalFile: new File([personalBlob], `promise-${card.id}-${language}.png`, { type: 'image/png' })
   }
 }
 
@@ -402,7 +428,7 @@ export default function App() {
 
   const [preparedCard, setPreparedCard] = useState<PreparedCard | null>(null)
   const [imageError, setImageError] = useState(false)
-  const [showSavePreview, setShowSavePreview] = useState(false)
+  const [showSavePreview, setShowSavePreview] = useState<'personal' | 'share' | null>(null)
   const drawLock = useRef(false)
   const pageRef = useRef<HTMLElement>(null)
   const pageContentRef = useRef<HTMLDivElement>(null)
@@ -460,7 +486,7 @@ export default function App() {
     let cancelled = false
     setPreparedCard(null)
     setImageError(false)
-    setShowSavePreview(false)
+    setShowSavePreview(null)
     if (card) {
       void prepareCard(card, lang).then(result => {
         if (!cancelled) setPreparedCard(result)
@@ -720,10 +746,10 @@ export default function App() {
 
   // Desktop downloads normally. Mobile opens the native share sheet first,
   // so Photos / Save Image is available where the operating system offers it.
-  function downloadCard() {
+  function downloadCard(share = false) {
     if (!image) return
     const a = document.createElement('a')
-    a.href = image.exportUrl
+    a.href = share ? image.exportUrl : image.displayUrl
     a.download = image.file.name
     document.body.appendChild(a)
     a.click()
@@ -736,22 +762,22 @@ export default function App() {
     setNotice('')
     try {
       if (share || isMobileDevice()) {
-        const data = { files: [image.file] }
+        const data = { files: [share ? image.file : image.personalFile] }
         if (navigator.share && navigator.canShare?.(data)) {
           // Call directly inside the click event, before any await work.
           await navigator.share(data)
           return
         }
         if (isMobileDevice()) {
-          setShowSavePreview(true)
+          setShowSavePreview(share ? 'share' : 'personal')
           return
         }
       }
-      downloadCard()
+      downloadCard(share)
       if (share) setNotice(t.shared)
     } catch (err) {
       if (!(err instanceof DOMException && err.name === 'AbortError')) {
-        if (isMobileDevice()) setShowSavePreview(true)
+        if (isMobileDevice()) setShowSavePreview(share ? 'share' : 'personal')
         else setNotice(t.error)
       }
     } finally {
@@ -922,11 +948,7 @@ export default function App() {
                   {imageError ? t.error : ({en:'Preparing your promise…',te:'మీ వాగ్దానము సిద్ధమవుతోంది…',hi:'आपकी प्रतिज्ञा तैयार हो रही है…'})[lang]}
                 </div>
               )}
-              <details className="mobile-readable-verse">
-                <summary>{({en:'Read larger text',te:'పెద్ద అక్షరాలలో చదవండి',hi:'बड़े अक्षरों में पढ़ें'})[lang]}</summary>
-                <p>{card.scriptures[lang]?.text}</p>
-                <p className="reference">{card.scriptures[lang]?.reference}</p>
-              </details>
+
 
               <div className="actions">
                 <button
@@ -960,10 +982,10 @@ export default function App() {
               {showSavePreview && image && (
                 <section className="mobile-save-preview" aria-label="Save image preview">
                   <p>{({en:'Touch and hold the image below, then choose Save Image or Add to Photos if available.',te:'కింది చిత్రాన్ని నొక్కి పట్టుకుని, సేవ్ చేసే ఎంపికను ఎంచుకోండి.',hi:'नीचे दिए चित्र को दबाकर रखें और चित्र सहेजने का विकल्प चुनें।'})[lang]}</p>
-                  <img src={image.exportUrl} alt={`${card.scriptures[lang]?.reference} — ${t.save}`} />
+                  <img src={showSavePreview === 'share' ? image.exportUrl : image.displayUrl} alt={`${card.scriptures[lang]?.reference} — ${t.save}`} />
                   <div className="actions">
-                    <button onClick={downloadCard}>{({en:'Download PNG',te:'PNG డౌన్‌లోడ్',hi:'PNG डाउनलोड'})[lang]}</button>
-                    <button onClick={() => setShowSavePreview(false)}>{({en:'Close',te:'మూసివేయండి',hi:'बंद करें'})[lang]}</button>
+                    <button onClick={() => downloadCard(showSavePreview === 'share')}>{({en:'Download PNG',te:'PNG డౌన్‌లోడ్',hi:'PNG डाउनलोड'})[lang]}</button>
+                    <button onClick={() => setShowSavePreview(null)}>{({en:'Close',te:'మూసివేయండి',hi:'बंद करें'})[lang]}</button>
                   </div>
                 </section>
               )}
@@ -1105,6 +1127,7 @@ export default function App() {
                 Licensed under <a href={scriptureLicense} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.
               </p>
             ))}
+            <p>Save image is for personal use. When sending a card to others, use Share card to include its translation attribution.</p>
             <p>Selected Scripture passages, formatted for promise cards. Some passages are excerpts. No endorsement by the translation publisher is implied. IRV Scripture and adaptations are available under the same license, without warranties.</p>
           </div>
         </details>
@@ -1113,3 +1136,8 @@ export default function App() {
     </MotionConfig>
   )
 }
+
+
+
+
+

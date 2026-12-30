@@ -1034,18 +1034,18 @@ footer {
   border: 3px double #87934f;
   box-sizing: border-box;
 }
-.mobile-readable-verse {
-  display: none;
-  width: 100%;
-  color: #343b25;
-  line-height: 1.6;
-}
-.mobile-readable-verse summary { cursor: pointer; font-size: 14px; color: #655333; padding: 5px; text-decoration: underline; }
-.mobile-readable-verse p { margin: 8px 0; font-size: 19px; }
-.mobile-readable-verse .reference { font-size: 15px; }
 .mobile-save-preview { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #b6a36b; background: #fff9e8; border-radius: 4px; }
 .mobile-save-preview p { font-size: 15px; margin: 0 0 8px; line-height: 1.4; }
 .mobile-save-preview img { display: block; width: 100%; height: auto; margin-bottom: 10px; -webkit-touch-callout: default; user-select: auto; }
+/* Use nearly the full clear width on phones, with compact controls. */
 @media (max-width: 600px) {
-  .mobile-readable-verse { display: block; }
+  .page-content { padding-left: 15px; padding-right: 15px; gap: 8px; }
+  .page-content .panel { gap: 9px; }
+  .page-content .actions { gap: 6px; }
+  .page-content .actions button, .page-content .secondary { font-size: 14px; padding: 7px 9px; min-height: 44px; }
+  .page-content .actions button svg, .page-content .secondary svg { width: 17px; height: 17px; flex-shrink: 0; }
 }
+
+
+
+
