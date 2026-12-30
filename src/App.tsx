@@ -1,7 +1,6 @@
 import { promises } from './data/promises'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, MotionConfig } from 'motion/react'
-import { toPng } from 'html-to-image'
 import { Download, Share2, BookOpen, ArrowLeft } from 'lucide-react'
 import './App.css'
 import {
@@ -84,169 +83,156 @@ const verses = (promises as PromiseEntry[]).map(p => ({
     ...p.translations
   } as Partial<Record<Lang, Scripture>>
 }))
+// The server draws unique slot IDs, not unique Scripture references.
+// The same 70 texts are repeated in a fixed order on every device.
+const BOX_CARD_COUNT = 250
+const deck = verses.length === 70 ? Array.from({ length: BOX_CARD_COUNT }, (_, index) => {
+  const verse = verses[index % verses.length]
+  return { ...verse, id: index + 1, verseId: verse.id }
+}) : []
+type DeckCard = (typeof deck)[number]
 const languageNames = { en: 'English', te: 'తెలుగు', hi: 'हिन्दी' }
 const availableLanguages = (['en', 'te', 'hi'] as Lang[]).filter(l =>
   verses.length > 0 && verses.every(v => Boolean(v.scriptures[l]?.text && v.scriptures[l]?.reference && v.scriptures[l]?.edition))
 )
 
-// const translationCredits = {
-//   te: { title: 'Telugu Indian Revised Version (2019)', years: '2017, 2019', source: 'https://ebible.org/tel2017/copyright.htm' },
-//   hi: { title: 'Hindi Indian Revised Version (2019)', years: '2017, 2018, 2019', source: 'https://ebible.org/hin2017/copyright.htm' }
-// }
-// const scriptureLicense = 'https://creativecommons.org/licenses/by-sa/4.0/'
+const translationCredits = {
+  te: { title: 'Telugu Indian Revised Version (2019)', years: '2017, 2019', source: 'https://ebible.org/tel2017/copyright.htm' },
+  hi: { title: 'Hindi Indian Revised Version (2019)', years: '2017, 2018, 2019', source: 'https://ebible.org/hin2017/copyright.htm' }
+}
+const scriptureLicense = 'https://creativecommons.org/licenses/by-sa/4.0/'
 
-// The visible card stays clean. Only the exported PNG gets a credit strip,
-// outside the floral border, so attribution travels with the shared image.
-async function appendExportCredits(url: string, language: Lang): Promise<string> {
-  if (language === 'en') return url
-  // const credit = translationCredits[language]
-  const image = new Image()
-  await new Promise<void>((resolve, reject) => {
-    image.onload = () => resolve()
-    image.onerror = () => reject(new Error('Unable to prepare card image'))
-    image.src = url
-  })
-  const canvas = document.createElement('canvas')
-  canvas.width = image.naturalWidth
-  const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('Unable to prepare card credits')
-  const fontSize = Math.max(22, Math.round(canvas.width / 50))
-  const padding = Math.ceil(fontSize * 0.8)
-  const lineHeight = Math.ceil(fontSize * 1.4)
-  ctx.font = `${fontSize}px Arial, sans-serif`
-  // const paragraphs = [
-  //   `${credit.title} · © ${credit.years} Bridge Connectivity Solutions`,
-  //   `CC BY-SA 4.0 · ${scriptureLicense}`,
-  //   credit.source,
-  //   'Selected Scripture; formatting adapted for this card.'
-  // ]
+// Render the actual 1800 × 600 artwork, not a screenshot of the page.
+// The exact same image is displayed on phones and desktops.
+const CARD_WIDTH = 1800
+const CARD_HEIGHT = 600
+const CREDIT_HEIGHT = 104
+const designs = ['rose', 'grapes', 'hibiscus'] as const
+const safeAreas = {
+  rose: { left: 0.32, right: 0.08, top: 0.13, bottom: 0.13 },
+  grapes: { left: 0.36, right: 0.21, top: 0.18, bottom: 0.14 },
+  hibiscus: { left: 0.29, right: 0.21, top: 0.14, bottom: 0.14 }
+}
+const cardFonts = {
+  en: 'Georgia, "Times New Roman", serif',
+  te: '"Nirmala UI", "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", Gautami, sans-serif',
+  hi: '"Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", Mangal, sans-serif'
+}
+type PreparedCard = { key: string; displayUrl: string; exportUrl: string; file: File }
+
+function wrapScripture(ctx: CanvasRenderingContext2D, text: string, width: number) {
   const lines: string[] = []
-  // for (const paragraph of paragraphs) {
-  //   let line = ''
-  //   for (const word of paragraph.split(' ')) {
-  //     const next = line ? `${line} ${word}` : word
-  //     if (line && ctx.measureText(next).width > canvas.width - 2 * padding) {
-  //       lines.push(line)
-  //       line = word
-  //     } else { line = next }
-  //     // Break long URLs on very narrow exports if necessary.
-  //     while (ctx.measureText(line).width > canvas.width - 2 * padding && line.length > 1) {
-  //       let end = line.length - 1
-  //       while (end > 1 && ctx.measureText(line.slice(0, end)).width > canvas.width - 2 * padding) end--
-  //       lines.push(line.slice(0, end))
-  //       line = line.slice(end)
-  //     }
-  //   }
-  //   if (line) lines.push(line)
-  // }
-  canvas.height = image.naturalHeight 
-  // + padding * 2 + lines.length * lineHeight
-  ctx.fillStyle = '#fff9e8'
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
-  ctx.drawImage(image, 0, 0)
-  ctx.font = `${fontSize}px Arial, sans-serif`
-  ctx.fillStyle = '#655333'
+  let line = ''
+  for (const word of text.trim().split(/\s+/u)) {
+    const next = line ? `${line} ${word}` : word
+    if (line && ctx.measureText(next).width > width) {
+      lines.push(line)
+      line = word
+    } else { line = next }
+  }
+  if (line) lines.push(line)
+  return lines
+}
+
+async function prepareCard(card: DeckCard, language: Lang): Promise<PreparedCard> {
+  const scripture = card.scriptures[language]
+  if (!scripture) throw new Error('Translation unavailable')
+  const design = designs[(card.verseId - 1) % designs.length]
+  const art = new Image()
+  await new Promise<void>((resolve, reject) => {
+    art.onload = () => resolve()
+    art.onerror = () => reject(new Error('Could not load the floral artwork.'))
+    art.src = `/artwork/${design}.webp`
+  })
+  await document.fonts.ready
+
+  const canvas = document.createElement('canvas')
+  canvas.width = CARD_WIDTH
+  canvas.height = CARD_HEIGHT
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('Image rendering is not available.')
+  ctx.drawImage(art, 0, 0, CARD_WIDTH, CARD_HEIGHT)
+
+  const area = safeAreas[design]
+  const left = CARD_WIDTH * area.left
+  const right = CARD_WIDTH * (1 - area.right)
+  const top = CARD_HEIGHT * area.top
+  const bottom = CARD_HEIGHT * (1 - area.bottom)
+  const width = right - left
+  const height = bottom - top
+  const family = cardFonts[language]
+  let size = 65
+  let lines: string[] = []
+  let refSize = 40
+  let lineHeight = 0
+  let refHeight = 0
+  let gap = 0
+  let total = 0
+  // Measure all lines, including the reference. Shrink only as needed.
+  // Never break a Telugu/Hindi word into individual code points.
+  for (; size >= 12; size--) {
+    ctx.font = `${size}px ${family}`
+    lines = wrapScripture(ctx, scripture.text, width)
+    const widest = Math.max(...lines.map(line => ctx.measureText(line).width), 0)
+    lineHeight = Math.ceil(size * (language === 'en' ? 1.27 : 1.48))
+    refSize = Math.max(12, Math.min(40, Math.round(size * 0.70)))
+    ctx.font = `bold ${refSize}px ${family}`
+    const refWidth = ctx.measureText(scripture.reference).width
+    refHeight = Math.ceil(refSize * 1.5)
+    gap = Math.max(9, Math.round(size * 0.27))
+    total = lines.length * lineHeight + gap + refHeight
+    if (widest <= width && refWidth <= width && total <= height) break
+  }
+  if (size < 12) throw new Error('This Scripture is too long for the fixed card.')
+  let y = top + (height - total) / 2
+  ctx.fillStyle = '#343b25'
+  ctx.textBaseline = 'middle'
   ctx.textAlign = 'center'
-  ctx.textBaseline = 'top'
-  lines.forEach((line, i) => ctx.fillText(line, canvas.width / 2, image.naturalHeight + padding + i * lineHeight))
-  return canvas.toDataURL('image/png')
+  ctx.font = `${size}px ${family}`
+  for (const line of lines) {
+    ctx.fillText(line, (left + right) / 2, y + lineHeight / 2)
+    y += lineHeight
+  }
+  ctx.font = `bold ${refSize}px ${family}`
+  ctx.fillStyle = '#6b5634'
+  ctx.textAlign = 'right'
+  ctx.fillText(scripture.reference, right, y + gap + refHeight / 2)
+  const displayUrl = canvas.toDataURL('image/png')
+
+  // Keep the on-screen card clean. A fixed, short attribution strip travels
+  // with each independently saved or shared IRV image, outside its border.
+  let exportCanvas = canvas
+  if (language !== 'en') {
+    const credit = translationCredits[language]
+    exportCanvas = document.createElement('canvas')
+    exportCanvas.width = CARD_WIDTH
+    exportCanvas.height = CARD_HEIGHT + CREDIT_HEIGHT
+    const ec = exportCanvas.getContext('2d')
+    if (!ec) throw new Error('Unable to add translation credits.')
+    ec.fillStyle = '#fff9e8'
+    ec.fillRect(0, 0, exportCanvas.width, exportCanvas.height)
+    ec.drawImage(canvas, 0, 0)
+    ec.font = '24px Arial, sans-serif'
+    ec.fillStyle = '#655333'
+    ec.textAlign = 'center'
+    ec.textBaseline = 'middle'
+    ec.fillText(`${credit.title} · © ${credit.years} Bridge Connectivity Solutions`, CARD_WIDTH / 2, CARD_HEIGHT + 20, CARD_WIDTH - 50)
+    ec.fillText(`CC BY-SA 4.0 · ${scriptureLicense}`, CARD_WIDTH / 2, CARD_HEIGHT + 51, CARD_WIDTH - 50)
+    ec.fillText(`${credit.source} · Selected Scripture; formatting adapted.`, CARD_WIDTH / 2, CARD_HEIGHT + 82, CARD_WIDTH - 50)
+  }
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    exportCanvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not create PNG.')), 'image/png')
+  })
+  return {
+    key: `${card.id}-${language}`,
+    displayUrl,
+    exportUrl: language === 'en' ? displayUrl : exportCanvas.toDataURL('image/png'),
+    file: new File([blob], `promise-${card.id}-${language}.png`, { type: 'image/png' })
+  }
 }
 
-function getCardArtwork(id: number) {
-  const designs = [
-    'rose',
-    'grapes',
-    'hibiscus'
-  ]
-
-  return designs[(id - 1) % designs.length]
-}
-
-// Fit the Scripture and reference inside the artwork's safe text area.
-function BotanicalCard({ card, cardRef, cardLanguage }: {
-  card: (typeof verses)[number]
-  cardRef: { current: HTMLDivElement | null }
-  cardLanguage: Lang
-}) {
-  const safeRef = useRef<HTMLDivElement>(null)
-  const textRef = useRef<HTMLDivElement>(null)
-  const artwork = getCardArtwork(card.id)
-
-  useLayoutEffect(() => {
-    const element = cardRef.current
-    const safe = safeRef.current
-    const text = textRef.current
-    if (!element || !safe || !text) return
-
-    let active = true
-    let lastWidth = 0
-    let frame = 0
-
-    function fit() {
-      if (!active || !element || !safe || !text) return
-      const width = element.clientWidth
-      if (!width) return
-      lastWidth = width
-
-      // Preserve the original horizontal artwork whenever possible.
-      const maxSize = width >= 500 ? 23 : width >= 360 ? 20 : 18
-      const minSize = width >= 500 ? 16 : 15
-      element.classList.remove('card-expanded')
-      element.style.height = `${Math.ceil(width / 3)}px`
-
-      let size = maxSize
-      text.style.setProperty('--scripture-size', `${size}px`)
-      while (size > minSize && text.offsetHeight > safe.clientHeight) {
-        size -= 0.5
-        text.style.setProperty('--scripture-size', `${size}px`)
-      }
-
-      // Rare long passages (especially on phones) need more room.
-      // Keep the same artwork, cropping only the flower motif at its
-      // natural aspect ratio. Let the paper grow with the actual text.
-      if (text.offsetHeight > safe.clientHeight || text.scrollWidth > safe.clientWidth) {
-        element.classList.add('card-expanded')
-        element.style.height = 'auto'
-        text.style.setProperty('--scripture-size', `${width >= 500 ? 21 : 17}px`)
-      }
-    }
-
-    fit()
-    const observer = new ResizeObserver(() => {
-      if (!active || element.clientWidth === lastWidth) return
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(fit)
-    })
-    observer.observe(element)
-    void document.fonts.ready.then(() => { if (active) fit() })
-
-    return () => {
-      active = false
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-    }
-  }, [card.id, cardLanguage, cardRef])
-
-  return (
-    <div
-      ref={cardRef}
-      className={`scripture-card botanical-card design-${artwork}`}
-      style={{ backgroundImage: `url("/artwork/${artwork}.webp")` }}
-    >
-      <div ref={safeRef} className="botanical-safe-area">
-        <div ref={textRef} className="botanical-verse-body">
-          {[cardLanguage].map(l => {
-            const scripture = card.scriptures[l]
-            if (!scripture) return null
-            return <div key={l} lang={l} className="scripture-language">
-              <p className="verse">{scripture.text}</p>
-              <p className="reference">{scripture.reference}</p>
-            </div>
-          })}
-        </div>
-      </div>
-    </div>
-  )
+function isMobileDevice() {
+  return window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
 }
 
 function WoodenBox({
@@ -328,7 +314,7 @@ function WoodenBox({
 }
 
 
-const LAST_BOX_KEY = 'bethany-last-box-2027-final-70'
+const LAST_BOX_KEY = 'bethany-last-box-2027-final-250'
 type CycleBox = SharedBox & { refill_cycle: number }
 
 // The existing public Supabase key is safe for these restricted RPCs.
@@ -351,6 +337,7 @@ function getBox(id: string, password = '') {
 // Reuse the same request if React Strict Mode runs the effect twice.
 let automaticBox: Promise<string> | null = null
 function getAutomaticBox() {
+  if (deck.length !== BOX_CARD_COUNT) return Promise.reject(new Error('The final 70-verse collection is missing.'))
   if (!automaticBox) {
     automaticBox = (async () => {
       const base = import.meta.env.VITE_SUPABASE_URL as string
@@ -359,7 +346,7 @@ function getAutomaticBox() {
       if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`
       const response = await fetch(`${base.replace(/\/$/, '')}/rest/v1/rpc/create_promise_box_v2`, {
         method: 'POST', headers,
-        body: JSON.stringify({ p_name: 'New Year 2027', p_count: verses.length, p_password: '' })
+        body: JSON.stringify({ p_name: 'New Year 2027', p_count: BOX_CARD_COUNT, p_password: '' })
       })
       const data = await response.json()
       if (!response.ok || typeof data !== 'string') throw new Error(data?.message || 'Could not create the box.')
@@ -413,10 +400,10 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const cardRef = useRef<HTMLDivElement>(null)
+  const [preparedCard, setPreparedCard] = useState<PreparedCard | null>(null)
+  const [imageError, setImageError] = useState(false)
+  const [showSavePreview, setShowSavePreview] = useState(false)
   const drawLock = useRef(false)
-  const refillLock = useRef(false)
-  const [refilling, setRefilling] = useState(false)
   const pageRef = useRef<HTMLElement>(null)
   const pageContentRef = useRef<HTMLDivElement>(null)
 
@@ -463,8 +450,27 @@ export default function App() {
 
 
   const t = labels[lang]
-  const compatibleBox = sharedBox?.card_count === verses.length
-  const card = compatibleBox ? verses.find(v => v.id === selected) : undefined
+  const compatibleBox = sharedBox?.card_count === BOX_CARD_COUNT
+  const card = compatibleBox ? deck.find(v => v.id === selected) : undefined
+  const image = preparedCard?.key === `${selected}-${lang}` ? preparedCard : null
+
+  // Prepare the PNG before the user taps Save/Share. Native mobile sharing
+  // needs a fresh user gesture and must not wait for artwork/font downloads.
+  useEffect(() => {
+    let cancelled = false
+    setPreparedCard(null)
+    setImageError(false)
+    setShowSavePreview(false)
+    if (card) {
+      void prepareCard(card, lang).then(result => {
+        if (!cancelled) setPreparedCard(result)
+      }).catch(err => {
+        console.error(err)
+        if (!cancelled) setImageError(true)
+      })
+    }
+    return () => { cancelled = true }
+  }, [card, lang])
 
   const remaining = sharedBox?.remaining ?? 0
 
@@ -474,7 +480,6 @@ export default function App() {
 
   const canDraw =
     !drawing &&
-    !refilling &&
     !loading &&
     Boolean(boxId && sharedBox && compatibleBox) &&
     (remaining > 0 || pendingDraw)
@@ -490,7 +495,7 @@ export default function App() {
 
   // Remember only a successfully opened box, never its password.
   useEffect(() => {
-    if (!boxId || !sharedBox || sharedBox.card_count !== verses.length) return
+    if (!boxId || !sharedBox || sharedBox.card_count !== BOX_CARD_COUNT) return
     try { localStorage.setItem(LAST_BOX_KEY, boxId) } catch { /* optional */ }
     if (!getBoxIdFromUrl()) {
       const url = new URL(window.location.href)
@@ -555,7 +560,7 @@ export default function App() {
   const isConnected = sharedBox !== null
 
   useEffect(() => {
-    if (!boxId || !isConnected || drawing || refilling) return
+    if (!boxId || !isConnected || drawing) return
 
     const id = boxId
     let cancelled = false
@@ -578,7 +583,7 @@ export default function App() {
       cancelled = true
       clearInterval(interval)
     }
-  }, [boxId, password, isConnected, drawing, refilling])
+  }, [boxId, password, isConnected, drawing])
 
   function getErrorMessage(err: unknown) {
     if (
@@ -608,26 +613,6 @@ export default function App() {
       setError(getErrorMessage(err))
     } finally {
       setBusy(false)
-    }
-  }
-
-  // Refill only an exhausted cycle; preserve saved promises and the same URL.
-  async function refillBox() {
-    if (!boxId || !sharedBox || !compatibleBox || remaining !== 0 || pendingDraw || drawing || drawLock.current || refillLock.current) return
-    refillLock.current = true
-    setRefilling(true)
-    setError('')
-    setNotice('')
-    try {
-      const updated = await boxRpc('refill_promise_box_v2', {
-        p_box_id: boxId, p_expected_cycle: sharedBox.refill_cycle, p_password: password
-      })
-      setSharedBox(updated)
-    } catch (err) {
-      setError(getErrorMessage(err))
-    } finally {
-      setRefilling(false)
-      refillLock.current = false
     }
   }
 
@@ -666,7 +651,7 @@ export default function App() {
 
   // All draws use the same server-backed box
   async function draw() {
-    if (!boxId || !canDraw || drawLock.current || refillLock.current) return
+    if (!boxId || !canDraw || drawLock.current) return
 
     drawLock.current = true
 
@@ -685,7 +670,7 @@ export default function App() {
       }
 
       // Make sure the verse exists locally
-      if (!verses.some(v => v.id === chosenId)) {
+      if (!deck.some(v => v.id === chosenId)) {
         throw new Error(
           'This card is not available in this version of the website.'
         )
@@ -733,50 +718,41 @@ export default function App() {
     }
   }
 
-  // Save or share a Scripture card as a PNG
-  async function exportCard(share: boolean) {
-    if (!cardRef.current || !card || busy) return
+  // Desktop downloads normally. Mobile opens the native share sheet first,
+  // so Photos / Save Image is available where the operating system offers it.
+  function downloadCard() {
+    if (!image) return
+    const a = document.createElement('a')
+    a.href = image.exportUrl
+    a.download = image.file.name
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+  }
 
+  async function exportCard(share: boolean) {
+    if (!image || busy) return
     setBusy(true)
     setNotice('')
-
     try {
-      await document.fonts.ready
-
-      const rawUrl = await toPng(cardRef.current, {
-        pixelRatio: 3,
-        cacheBust: true
-      })
-
-      const url = await appendExportCredits(rawUrl, lang)
-      const filename = `promise-${card.id}-${lang}.png`
-
-      if (share && navigator.share && navigator.canShare) {
-        const blob = await (await fetch(url)).blob()
-
-        const file = new File([blob], filename, {
-          type: 'image/png'
-        })
-
-        if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file] })
+      if (share || isMobileDevice()) {
+        const data = { files: [image.file] }
+        if (navigator.share && navigator.canShare?.(data)) {
+          // Call directly inside the click event, before any await work.
+          await navigator.share(data)
+          return
+        }
+        if (isMobileDevice()) {
+          setShowSavePreview(true)
           return
         }
       }
-
-      const a = document.createElement('a')
-
-      a.href = url
-      a.download = filename
-      a.click()
-
+      downloadCard()
       if (share) setNotice(t.shared)
     } catch (err) {
-      if (
-        !(err instanceof DOMException &&
-          err.name === 'AbortError')
-      ) {
-        setNotice(t.error)
+      if (!(err instanceof DOMException && err.name === 'AbortError')) {
+        if (isMobileDevice()) setShowSavePreview(true)
+        else setNotice(t.error)
       }
     } finally {
       setBusy(false)
@@ -899,7 +875,7 @@ export default function App() {
           ) : !compatibleBox ? (
             <motion.section key="old-collection" className="panel">
               <h2>New Year 2027 promises are ready</h2>
-              <p>This link is for the earlier test collection. Start the final 70-card box to use the new promises.</p>
+              <p>This link is for the earlier test collection. Start the final 250-card box to use the new promises.</p>
               <button className="primary" disabled={busy} onClick={() => {
                 if (busy) return
                 setBusy(true)
@@ -937,11 +913,24 @@ export default function App() {
               className="panel"
             >
 
-              <BotanicalCard card={card} cardRef={cardRef} cardLanguage={lang} />
+              {image ? (
+                <img className="fixed-promise-card" src={image.displayUrl}
+                  alt={`${card.scriptures[lang]?.text} — ${card.scriptures[lang]?.reference}`}
+                  width={CARD_WIDTH} height={CARD_HEIGHT} />
+              ) : (
+                <div className="card-render-placeholder" role="status">
+                  {imageError ? t.error : ({en:'Preparing your promise…',te:'మీ వాగ్దానము సిద్ధమవుతోంది…',hi:'आपकी प्रतिज्ञा तैयार हो रही है…'})[lang]}
+                </div>
+              )}
+              <details className="mobile-readable-verse">
+                <summary>{({en:'Read larger text',te:'పెద్ద అక్షరాలలో చదవండి',hi:'बड़े अक्षरों में पढ़ें'})[lang]}</summary>
+                <p>{card.scriptures[lang]?.text}</p>
+                <p className="reference">{card.scriptures[lang]?.reference}</p>
+              </details>
 
               <div className="actions">
                 <button
-                  disabled={busy}
+                  disabled={busy || !image}
                   onClick={() => void exportCard(false)}
                 >
                   <Download size={20} />
@@ -949,7 +938,7 @@ export default function App() {
                 </button>
 
                 <button
-                  disabled={busy}
+                  disabled={busy || !image}
                   onClick={() => void exportCard(true)}
                 >
                   <Share2 size={20} />
@@ -968,6 +957,16 @@ export default function App() {
                 {t.back}
               </button>
               </div>
+              {showSavePreview && image && (
+                <section className="mobile-save-preview" aria-label="Save image preview">
+                  <p>{({en:'Touch and hold the image below, then choose Save Image or Add to Photos if available.',te:'కింది చిత్రాన్ని నొక్కి పట్టుకుని, సేవ్ చేసే ఎంపికను ఎంచుకోండి.',hi:'नीचे दिए चित्र को दबाकर रखें और चित्र सहेजने का विकल्प चुनें।'})[lang]}</p>
+                  <img src={image.exportUrl} alt={`${card.scriptures[lang]?.reference} — ${t.save}`} />
+                  <div className="actions">
+                    <button onClick={downloadCard}>{({en:'Download PNG',te:'PNG డౌన్‌లోడ్',hi:'PNG डाउनलोड'})[lang]}</button>
+                    <button onClick={() => setShowSavePreview(false)}>{({en:'Close',te:'మూసివేయండి',hi:'बंद करें'})[lang]}</button>
+                  </div>
+                </section>
+              )}
             </motion.section>
 
             /* Saved cards */
@@ -991,7 +990,7 @@ export default function App() {
                     key={id}
                     onClick={() => setSelected(id)}
                   >
-                    {verses.find(v => v.id === id)?.ref.en}
+                    {deck.find(v => v.id === id)?.scriptures[lang]?.reference}
                   </button>
                 ))}</div>
               )}
@@ -1028,12 +1027,7 @@ export default function App() {
               />
 
               {remaining === 0 && !pendingDraw ? (
-                <>
-                  <p className="empty-message">{t.empty}</p>
-                  <button className="primary" disabled={refilling || drawing} onClick={() => void refillBox()}>
-                    {refilling ? ({en:'Refilling…',te:'నింపుతున్నాము…',hi:'भर रहे हैं…'})[lang] : ({en:'Refill Box?',te:'పెట్టెను మళ్లీ నింపాలా?',hi:'डिब्बा फिर भरें?'})[lang]}
-                  </button>
-                </>
+                <p className="empty-message">{t.empty}</p>
               ) : (
                 <button className="primary" disabled={!canDraw} onClick={() => void draw()}>
                   {drawing ? t.drawing : pendingDraw ? 'Recover Card' : t.draw}
@@ -1054,7 +1048,7 @@ export default function App() {
               {!showHistory && (
                 <motion.button layout="position" transition={{ layout: { duration: 0.55, ease: 'easeInOut' } }}
                   className="secondary"
-                  disabled={drawing || refilling}
+                  disabled={drawing}
                   onClick={() => {
                     setSelected(null)
                     setShowHistory(true)
@@ -1068,7 +1062,7 @@ export default function App() {
 
               <button
                     className="secondary"
-                    disabled={drawing || refilling}
+                    disabled={drawing}
                     onClick={() => void inviteFriends()}
                   >
                     <Share2 size={20} />
@@ -1100,7 +1094,7 @@ export default function App() {
 
 
 
-        {/* Collapsed credits below the box toolbar, outside all Scripture cards.
+        {/* Collapsed credits below the box toolbar, outside all Scripture cards. */}
         <details className="translation-credits">
           <summary>{({en: 'Bible translation credits', te: 'బైబిల్ అనువాద వివరాలు', hi: 'बाइबल अनुवाद का श्रेय'})[lang]}</summary>
           <div className="translation-credits-content" lang="en">
@@ -1113,7 +1107,7 @@ export default function App() {
             ))}
             <p>Selected Scripture passages, formatted for promise cards. Some passages are excerpts. No endorsement by the translation publisher is implied. IRV Scripture and adaptations are available under the same license, without warranties.</p>
           </div>
-        </details> */}
+        </details>
         </div>
       </main>
     </MotionConfig>
