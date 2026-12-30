@@ -841,10 +841,7 @@ export default function App() {
             ❋ ─── ❋ ─── ❋
           </div>
 
-          <p className="year">Bethany Prayer House</p>
-          
-          <div/>
-
+          <p className="church-name">Bethany Prayer House</p>          
           <h1>{t.title}</h1>
 
           {(recipientMode || isAdmin) && sharedBox && compatibleBox && (

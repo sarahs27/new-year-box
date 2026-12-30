@@ -1030,3 +1030,15 @@ footer {
 .history-item.box-entry { flex-direction: column; gap: 2px; }
 .history-item .box-count { font-size: 13px; color: #79683c; }
 
+
+/* Church name under the logo */
+.page-content .church-name {
+  margin: 0 0 4px;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: #1f2f56;
+}
