@@ -20,7 +20,7 @@ import {
 
 // Interface text
 const t = {
-  title: 'Bible Promises',
+  title: 'Promises - 2027',
   draw: 'Draw a card',
   history: 'My cards',
   back: 'Back to box',
@@ -841,9 +841,12 @@ export default function App() {
             ❋ ─── ❋ ─── ❋
           </div>
 
+          <p className="year">Bethany Prayer House</p>
+          
+          <div/>
+
           <h1>{t.title}</h1>
 
-          <p className="year">2027</p>
           {(recipientMode || isAdmin) && sharedBox && compatibleBox && (
             <p className="box-name">{sharedBox.name}</p>
           )}
