@@ -2,6 +2,7 @@
 // KJV (1769), eBible.org / Crosswire Bible Society. Public domain in the US.
 // Telugu IRV 2019 © 2017, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. https://ebible.org/tel2017/copyright.htm
 // Hindi IRV 2019 © 2017, 2018, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. https://ebible.org/hin2017/copyright.htm
+// Display formatting: cross-references omitted and square brackets removed, retaining their words.
 export const promises = [
   {
     "id": 1,
@@ -15,7 +16,7 @@ export const promises = [
       },
       "hi": {
         "reference": "उत्पत्ति 13:15",
-        "text": "क्योंकि जितनी भूमि तुझे दिखाई देती है, उस सब को मैं तुझे और तेरे वंश को युग-युग के लिये दूँगा। (प्रेरि. 7:5)",
+        "text": "क्योंकि जितनी भूमि तुझे दिखाई देती है, उस सब को मैं तुझे और तेरे वंश को युग-युग के लिये दूँगा।",
         "edition": "IRV 2019"
       }
     }
@@ -40,7 +41,7 @@ export const promises = [
   {
     "id": 3,
     "reference": "Deuteronomy 11:25",
-    "text": "There shall no man be able to stand before you: [for] the LORD your God shall lay the fear of you and the dread of you upon all the land that ye shall tread upon, as he hath said unto you.",
+    "text": "There shall no man be able to stand before you: for the LORD your God shall lay the fear of you and the dread of you upon all the land that ye shall tread upon, as he hath said unto you.",
     "translations": {
       "te": {
         "reference": "ద్వితీయోపదేశకాండము 11:25",
@@ -125,7 +126,7 @@ export const promises = [
   {
     "id": 8,
     "reference": "Joshua 1:9",
-    "text": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God [is] with thee whithersoever thou goest.",
+    "text": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.",
     "translations": {
       "te": {
         "reference": "యెహోషువ 1:9",
@@ -176,7 +177,7 @@ export const promises = [
   {
     "id": 11,
     "reference": "2 Thessalonians 3:16",
-    "text": "Now the Lord of peace himself give you peace always by all means. The Lord [be] with you all.",
+    "text": "Now the Lord of peace himself give you peace always by all means. The Lord be with you all.",
     "translations": {
       "te": {
         "reference": "2 థెస్సలొనీకయులకు 3:16",
@@ -244,7 +245,7 @@ export const promises = [
   {
     "id": 15,
     "reference": "Jeremiah 31:3",
-    "text": "The LORD hath appeared of old unto me, [saying], Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.",
+    "text": "The LORD hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.",
     "translations": {
       "te": {
         "reference": "యిర్మీయా 31:3",
@@ -261,7 +262,7 @@ export const promises = [
   {
     "id": 16,
     "reference": "Genesis 15:1",
-    "text": "After these things the word of the LORD came unto Abram in a vision, saying, Fear not, Abram: I [am] thy shield, [and] thy exceeding great reward.",
+    "text": "After these things the word of the LORD came unto Abram in a vision, saying, Fear not, Abram: I am thy shield, and thy exceeding great reward.",
     "translations": {
       "te": {
         "reference": "ఆదికాండము 15:1",
@@ -304,7 +305,7 @@ export const promises = [
       },
       "hi": {
         "reference": "प्रेरितों के काम 18:10",
-        "text": "क्योंकि मैं तेरे साथ हूँ, और कोई तुझ पर चढ़ाई करके तेरी हानि न करेगा; क्योंकि इस नगर में मेरे बहुत से लोग हैं।” (यशा. 41:10, यशा. 43:5, यिर्म. 1:8)",
+        "text": "क्योंकि मैं तेरे साथ हूँ, और कोई तुझ पर चढ़ाई करके तेरी हानि न करेगा; क्योंकि इस नगर में मेरे बहुत से लोग हैं।”",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -397,7 +398,7 @@ export const promises = [
   {
     "id": 24,
     "reference": "Ezekiel 36:11",
-    "text": "And I will multiply upon you man and beast; and they shall increase and bring fruit: and I will settle you after your old estates, and will do better [unto you] than at your beginnings: and ye shall know that I [am] the LORD.",
+    "text": "And I will multiply upon you man and beast; and they shall increase and bring fruit: and I will settle you after your old estates, and will do better unto you than at your beginnings: and ye shall know that I am the LORD.",
     "translations": {
       "te": {
         "reference": "యెహెజ్కేలు 36:11",
@@ -414,7 +415,7 @@ export const promises = [
   {
     "id": 25,
     "reference": "2 Chronicles 20:17",
-    "text": "Ye shall not [need] to fight in this [battle:] set yourselves, stand ye [still], and see the salvation of the LORD with you, O Judah and Jerusalem: fear not, nor be dismayed; to morrow go out against them: for the LORD [will be] with you.",
+    "text": "Ye shall not need to fight in this battle: set yourselves, stand ye still, and see the salvation of the LORD with you, O Judah and Jerusalem: fear not, nor be dismayed; to morrow go out against them: for the LORD will be with you.",
     "translations": {
       "te": {
         "reference": "2 దినవృత్తాంతములు 20:17",
@@ -457,7 +458,7 @@ export const promises = [
       },
       "hi": {
         "reference": "भजन संहिता 27:14",
-        "text": "यहोवा की बाट जोहता रह; हियाव बाँध और तेरा हृदय दृढ़ रहे; हाँ, यहोवा ही की बाट जोहता रह! (भज. 31:24)",
+        "text": "यहोवा की बाट जोहता रह; हियाव बाँध और तेरा हृदय दृढ़ रहे; हाँ, यहोवा ही की बाट जोहता रह!",
         "edition": "IRV 2019"
       }
     }
@@ -465,7 +466,7 @@ export const promises = [
   {
     "id": 28,
     "reference": "Acts 13:34",
-    "text": "And as concerning that he raised him up from the dead, [now] no more to return to corruption, he said on this wise, I will give you the sure mercies of David.",
+    "text": "And as concerning that he raised him up from the dead, now no more to return to corruption, he said on this wise, I will give you the sure mercies of David.",
     "translations": {
       "te": {
         "reference": "అపొస్తలుల కార్యములు 13:34",
@@ -474,7 +475,7 @@ export const promises = [
       },
       "hi": {
         "reference": "प्रेरितों के काम 13:34",
-        "text": "और उसके इस रीति से मरे हुओं में से जिलाने के विषय में भी, कि वह कभी न सड़े, उसने यह कहा है, ‘मैं दाऊद पर की पवित्र और अटल कृपा तुम पर करूँगा।’ (यशा. 55:3)",
+        "text": "और उसके इस रीति से मरे हुओं में से जिलाने के विषय में भी, कि वह कभी न सड़े, उसने यह कहा है, ‘मैं दाऊद पर की पवित्र और अटल कृपा तुम पर करूँगा।’",
         "edition": "IRV 2019"
       }
     }
@@ -516,7 +517,7 @@ export const promises = [
   {
     "id": 31,
     "reference": "Isaiah 41:12",
-    "text": "Thou shalt seek them, and shalt not find them, [even] them that contended with thee: they that war against thee shall be as nothing, and as a thing of nought.",
+    "text": "Thou shalt seek them, and shalt not find them, even them that contended with thee: they that war against thee shall be as nothing, and as a thing of nought.",
     "translations": {
       "te": {
         "reference": "యెషయా 41:12",
@@ -550,7 +551,7 @@ export const promises = [
   {
     "id": 33,
     "reference": "1 Peter 5:10",
-    "text": "But the God of all grace, who hath called us unto his eternal glory by Christ Jesus, after that ye have suffered a while, make you perfect, stablish, strengthen, settle [you].",
+    "text": "But the God of all grace, who hath called us unto his eternal glory by Christ Jesus, after that ye have suffered a while, make you perfect, stablish, strengthen, settle you.",
     "translations": {
       "te": {
         "reference": "1 పేతురు 5:10",
@@ -635,7 +636,7 @@ export const promises = [
   {
     "id": 38,
     "reference": "John 14:14",
-    "text": "If ye shall ask any thing in my name, I will do [it.",
+    "text": "If ye shall ask any thing in my name, I will do it.",
     "translations": {
       "te": {
         "reference": "యోహాను 14:14",
@@ -678,7 +679,7 @@ export const promises = [
       },
       "hi": {
         "reference": "प्रेरितों के काम 13:33",
-        "text": "कि परमेश्वर ने यीशु को जिलाकर, वही प्रतिज्ञा हमारी सन्तान के लिये पूरी की; जैसा दूसरे भजन में भी लिखा है, ‘तू मेरा पुत्र है; आज मैं ही ने तुझे जन्माया है।’ (भज. 2:7)",
+        "text": "कि परमेश्वर ने यीशु को जिलाकर, वही प्रतिज्ञा हमारी सन्तान के लिये पूरी की; जैसा दूसरे भजन में भी लिखा है, ‘तू मेरा पुत्र है; आज मैं ही ने तुझे जन्माया है।’",
         "edition": "IRV 2019"
       }
     }
@@ -703,7 +704,7 @@ export const promises = [
   {
     "id": 42,
     "reference": "1 Chronicles 17:10",
-    "text": "And since the time that I commanded judges [to be] over my people Israel. Moreover I will subdue all thine enemies. Furthermore I tell thee that the LORD will build thee an house.",
+    "text": "And since the time that I commanded judges to be over my people Israel. Moreover I will subdue all thine enemies. Furthermore I tell thee that the LORD will build thee an house.",
     "translations": {
       "te": {
         "reference": "1 దినవృత్తాంతములు 17:10",
@@ -746,7 +747,7 @@ export const promises = [
       },
       "hi": {
         "reference": "भजन संहिता 55:22",
-        "text": "अपना बोझ यहोवा पर डाल दे वह तुझे सम्भालेगा; वह धर्मी को कभी टलने न देगा। (1 पत. 5:7, भज. 37:24)",
+        "text": "अपना बोझ यहोवा पर डाल दे वह तुझे सम्भालेगा; वह धर्मी को कभी टलने न देगा।",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -763,7 +764,7 @@ export const promises = [
       },
       "hi": {
         "reference": "यूहन्ना 1:50",
-        "text": "यीशु ने उसको उत्तर दिया, “मैंने जो तुझ से कहा, कि मैंने तुझे अंजीर के पेड़ के तले देखा, क्या तू इसलिए विश्वास करता है? तू इससे भी बड़े-बड़े काम देखेगा।” (यूह. 11:40)",
+        "text": "यीशु ने उसको उत्तर दिया, “मैंने जो तुझ से कहा, कि मैंने तुझे अंजीर के पेड़ के तले देखा, क्या तू इसलिए विश्वास करता है? तू इससे भी बड़े-बड़े काम देखेगा।”",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -780,7 +781,7 @@ export const promises = [
       },
       "hi": {
         "reference": "मरकुस 5:34",
-        "text": "उसने उससे कहा, “पुत्री, तेरे विश्वास ने तुझे चंगा किया है: कुशल से जा, और अपनी इस बीमारी से बची रह।” (लूका 8:48)",
+        "text": "उसने उससे कहा, “पुत्री, तेरे विश्वास ने तुझे चंगा किया है: कुशल से जा, और अपनी इस बीमारी से बची रह।”",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -805,7 +806,7 @@ export const promises = [
   {
     "id": 48,
     "reference": "Exodus 33:14",
-    "text": "And he said, My presence shall go [with thee], and I will give thee rest.",
+    "text": "And he said, My presence shall go with thee, and I will give thee rest.",
     "translations": {
       "te": {
         "reference": "నిర్గమకాండము 33:14",
@@ -822,7 +823,7 @@ export const promises = [
   {
     "id": 49,
     "reference": "Isaiah 41:10",
-    "text": "Fear thou not; for I [am] with thee:",
+    "text": "Fear thou not; for I am with thee:",
     "translations": {
       "te": {
         "reference": "యెషయా 41:10",
@@ -831,7 +832,7 @@ export const promises = [
       },
       "hi": {
         "reference": "यशायाह 41:10",
-        "text": "मत डर, क्योंकि मैं तेरे संग हूँ, इधर-उधर मत ताक, क्योंकि मैं तेरा परमेश्वर हूँ; मैं तुझे दृढ़ करूँगा और तेरी सहायता करूँगा, अपने धर्ममय दाहिने हाथ से मैं तुझे सम्भाले रहूँगा। (यहो. 1:9, व्यव. 31:6)",
+        "text": "मत डर, क्योंकि मैं तेरे संग हूँ, इधर-उधर मत ताक, क्योंकि मैं तेरा परमेश्वर हूँ; मैं तुझे दृढ़ करूँगा और तेरी सहायता करूँगा, अपने धर्ममय दाहिने हाथ से मैं तुझे सम्भाले रहूँगा।",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -848,7 +849,7 @@ export const promises = [
       },
       "hi": {
         "reference": "भजन संहिता 37:4",
-        "text": "यहोवा को अपने सुख का मूल जान, और वह तेरे मनोरथों को पूरा करेगा। (मत्ती 6:33)",
+        "text": "यहोवा को अपने सुख का मूल जान, और वह तेरे मनोरथों को पूरा करेगा।",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -890,7 +891,7 @@ export const promises = [
   {
     "id": 53,
     "reference": "Matthew 28:20",
-    "text": "I am with you alway, [even] unto the end of the world.",
+    "text": "I am with you alway, even unto the end of the world.",
     "translations": {
       "te": {
         "reference": "మత్తయి 28:20",
@@ -950,7 +951,7 @@ export const promises = [
       },
       "hi": {
         "reference": "यहोशू 1:5",
-        "text": "तेरे जीवन भर कोई तेरे सामने ठहर न सकेगा; जैसे मैं मूसा के संग रहा वैसे ही तेरे संग भी रहूँगा; और न तो मैं तुझे धोखा दूँगा, और न तुझको छोड़ूँगा। (इब्रा. 13:5)",
+        "text": "तेरे जीवन भर कोई तेरे सामने ठहर न सकेगा; जैसे मैं मूसा के संग रहा वैसे ही तेरे संग भी रहूँगा; और न तो मैं तुझे धोखा दूँगा, और न तुझको छोड़ूँगा।",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -1018,7 +1019,7 @@ export const promises = [
       },
       "hi": {
         "reference": "यशायाह 58:11",
-        "text": "यहोवा तुझे लगातार लिए चलेगा, और अकाल के समय तुझे तृप्त और तेरी हड्डियों को हरी भरी करेगा; और तू सींची हुई बारी और ऐसे सोते के समान होगा जिसका जल कभी नहीं सूखता। (यूह. 7:38)",
+        "text": "यहोवा तुझे लगातार लिए चलेगा, और अकाल के समय तुझे तृप्त और तेरी हड्डियों को हरी भरी करेगा; और तू सींची हुई बारी और ऐसे सोते के समान होगा जिसका जल कभी नहीं सूखता।",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -1043,7 +1044,7 @@ export const promises = [
   {
     "id": 62,
     "reference": "1 Chronicles 28:20",
-    "text": "Be strong and of good courage, and do [it:",
+    "text": "Be strong and of good courage, and do it:",
     "translations": {
       "te": {
         "reference": "1 దినవృత్తాంతములు 28:20",
@@ -1103,7 +1104,7 @@ export const promises = [
       },
       "hi": {
         "reference": "इब्रानियों 13:5",
-        "text": "तुम्हारा स्वभाव लोभरहित हो, और जो तुम्हारे पास है, उसी पर संतोष किया करो; क्योंकि उसने आप ही कहा है, “मैं तुझे कभी न छोड़ूँगा, और न कभी तुझे त्यागूँगा।” (भज. 37:25, व्यव. 31:8, यहो. 1:5)",
+        "text": "तुम्हारा स्वभाव लोभरहित हो, और जो तुम्हारे पास है, उसी पर संतोष किया करो; क्योंकि उसने आप ही कहा है, “मैं तुझे कभी न छोड़ूँगा, और न कभी तुझे त्यागूँगा।”",
         "edition": "IRV 2019 (full verse)"
       }
     }
@@ -1162,7 +1163,7 @@ export const promises = [
   {
     "id": 69,
     "reference": "Psalm 37:3",
-    "text": "Trust in the LORD, and do good; [so] shalt thou dwell in the land, and verily thou shalt be fed.",
+    "text": "Trust in the LORD, and do good; so shalt thou dwell in the land, and verily thou shalt be fed.",
     "translations": {
       "te": {
         "reference": "కీర్తనలు 37:3",
@@ -1179,7 +1180,7 @@ export const promises = [
   {
     "id": 70,
     "reference": "Psalm 147:14",
-    "text": "He maketh peace [in] thy borders, [and] filleth thee with the finest of the wheat.",
+    "text": "He maketh peace in thy borders, and filleth thee with the finest of the wheat.",
     "translations": {
       "te": {
         "reference": "కీర్తనలు 147:14",
@@ -1194,3 +1195,6 @@ export const promises = [
     }
   }
 ]
+
+
+
