@@ -470,7 +470,7 @@ export const promises = [
   {
     "id": 28,
     "reference": "Acts 13:34",
-    "text": "And as concerning that he raised him up from the dead, now no more to return to corruption, he said on this wise, I will give you the sure mercies of David.",
+    "text": "....I will give you the sure mercies of David.",
     "translations": {
       "te": {
         "reference": "అపొస్తలుల కార్యములు 13:34",
@@ -674,7 +674,7 @@ export const promises = [
   {
     "id": 40,
     "reference": "Acts 13:33",
-    "text": "God hath fulfilled the same unto us their children, in that he hath raised up Jesus again; as it is also written in the second psalm, Thou art my Son, this day have I begotten thee.",
+    "text": "...Thou art my Son, this day have I begotten thee.",
     "translations": {
       "te": {
         "reference": "అపొస్తలుల కార్యములు 13:32–33",
